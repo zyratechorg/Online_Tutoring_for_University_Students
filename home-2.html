@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcademiaTutor - Alternative University Portal</title>
+  <meta name="description"
+    content="Browse trending university course notes, find specialized exam preparation tutors, and compare schedules.">
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+
+  <script src="assets/js/theme-toggle.js"></script>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-custom" id="mainNavbar">
+    <div class="container">
+      <a class="brand-logo" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" class="me-1">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+          <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+        </svg>
+        Academia<span>Tutor</span>
+      </a>
+
+      <!-- Hamburger Toggle -->
+      <button class="navbar-toggler border-0 p-1 text-primary d-lg-none" type="button"
+        id="mobileMenuToggle" aria-controls="mobileNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <!-- Desktop Links -->
+      <div class="collapse navbar-collapse d-none d-lg-flex justify-content-between" id="desktopNavbarContent">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item dropdown-custom">
+            <a class="nav-link-custom" href="index.html">
+              Home
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                class="ms-1">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+            <div class="dropdown-menu-custom">
+              <a class="dropdown-item-custom" href="index.html">Home Option 1</a>
+              <a class="dropdown-item-custom" href="home-2.html">Home Option 2</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="tutors.html">Find a Tutor</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="subjects.html">Subjects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="courses.html">Courses</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="dashboard.html">Dashboard</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round"
+              stroke-linejoin="round"></svg>
+          </button>
+          <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
+          <a class="btn-secondary-custom" href="login.html">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer Navbar (Controlled by JS) -->
+  <div class="mobile-navbar-drawer d-lg-none" id="mobileNavbarContent">
+    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+      <a class="brand-logo text-primary" href="index.html">Academia<span>Tutor</span></a>
+      <div class="d-flex gap-2 align-items-center">
+        <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round"
+            stroke-linejoin="round"></svg>
+        </button>
+        <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
+      </div>
+    </div>
+    <div class="p-3">
+      <ul class="navbar-nav">
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="index.html">Home</a>
+          <div class="ps-3 mt-2">
+            <a class="d-block py-1 text-muted" href="index.html">Home Option 1</a>
+            <a class="d-block py-1 text-muted" href="home-2.html">Home Option 2</a>
+          </div>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="tutors.html">Find a Tutor</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="subjects.html">Subjects</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="courses.html">Courses</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="blog.html">Blog</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="dashboard.html">Dashboard</a>
+        </li>
+      </ul>
+      <div class="mt-4 d-grid gap-2">
+        <a class="btn-secondary-custom text-center" href="login.html">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Hero Option 2 -->
+  <header class="py-6 bg-surface border-bottom">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="badge bg-primary text-white py-1 px-3 rounded-pill mb-3 small font-semibold">1-on-1 Academic
+            Mentoring</span>
+          <h1 class="display-4 fw-extrabold text-dark mb-3">Elevate Your University Grades.</h1>
+          <p class="text-secondary fs-5 mb-4">AcademiaTutor connects undergraduate and postgraduate students with
+            subject-matter specialists from global universities to conquer complex exams, assignments, and research
+            tasks.</p>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="border rounded p-3 bg-background">
+                <h5 class="h6 text-primary mb-1">200+ Sub-Specializations</h5>
+                <p class="small text-muted mb-0">From Fluid Mechanics to Stochastic Calculus.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="border rounded p-3 bg-background">
+                <h5 class="h6 text-primary mb-1">Instant Booking System</h5>
+                <p class="small text-muted mb-0">Select date, time, and session length visually.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="custom-card p-4 reveal-card">
+            <h3 class="h5 text-primary mb-4 text-center">Fast-Track Lesson Scheduler</h3>
+            <!-- Subject Choice -->
+            <div class="mb-3">
+              <label class="form-label text-secondary small fw-semibold">Choose Subject Area</label>
+              <select class="form-select" id="fastTrackSubject">
+                <option value="engineering">Engineering</option>
+                <option value="mathematics" selected>Mathematics</option>
+                <option value="computer-science">Computer Science</option>
+                <option value="commerce">Commerce</option>
+              </select>
+            </div>
+
+            <!-- Quick Date / Calendar -->
+            <div class="mb-3">
+              <label class="form-label text-secondary small fw-semibold">Select Available Date</label>
+              <div class="border p-2 rounded bg-background">
+                <div id="bookingCalendarGrid" class="calendar-grid">
+                  <!-- Generated via booking.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Booking buttons -->
+            <a class="btn btn-primary-custom w-100 py-3" href="tutors.html">Find Tutors for Selected Date</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- University Partners Logobar -->
+  <section class="py-4 bg-background border-bottom">
+    <div class="container text-center">
+      <p class="text-muted small fw-semibold uppercase tracking-wider mb-3">Tutors hold academic degrees from leading
+        international centers</p>
+      <div class="d-flex flex-wrap justify-content-center align-items-center gap-5 opacity-70">
+        <span class="fw-bold fs-5 text-secondary">STANFORD UNIVERSITY</span>
+        <span class="fw-bold fs-5 text-secondary">MIT</span>
+        <span class="fw-bold fs-5 text-secondary">OXFORD UNIVERSITY</span>
+        <span class="fw-bold fs-5 text-secondary">HARVARD</span>
+        <span class="fw-bold fs-5 text-secondary">UC BERKELEY</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutor Comparison Section -->
+  <section class="py-6 bg-surface">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="h1">Compare Elite Tutors</h2>
+        <p class="text-secondary max-w-600 mx-auto">Compare price points, qualifications, and languages to select your
+          ideal guide.</p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="custom-table border rounded">
+          <thead>
+            <tr>
+              <th>Tutor Profile</th>
+              <th>Specializations</th>
+              <th>Experience</th>
+              <th>Price Rate</th>
+              <th>Format</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <img class="rounded-circle border"
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=60"
+                    alt="Sarah Jenkins" style="width: 48px; height: 48px;">
+                  <div>
+                    <h5 class="mb-0 text-dark small">Dr. Sarah Jenkins</h5>
+                    <p class="small text-muted mb-0">Stanford PhD</p>
+                  </div>
+                </div>
+              </td>
+              <td>Discrete Mathematics, AI, Algorithms</td>
+              <td>9 Years</td>
+              <td class="fw-bold text-primary">$60/hr</td>
+              <td>One-on-One, Online</td>
+              <td><a href="tutor-details.html" class="btn btn-primary-custom btn-sm">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <img class="rounded-circle border"
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=60"
+                    alt="Michael Chang" style="width: 48px; height: 48px;">
+                  <div>
+                    <h5 class="mb-0 text-dark small">Michael Chang</h5>
+                    <p class="small text-muted mb-0">MIT Grad</p>
+                  </div>
+                </div>
+              </td>
+              <td>Civil & Mech Engineering, CAD Dynamics</td>
+              <td>5 Years</td>
+              <td class="fw-bold text-primary">$55/hr</td>
+              <td>One-on-One, Group, Online</td>
+              <td><a href="tutor-details.html" class="btn btn-primary-custom btn-sm">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <img class="rounded-circle border"
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=60"
+                    alt="Emma Watson" style="width: 48px; height: 48px;">
+                  <div>
+                    <h5 class="mb-0 text-dark small">Prof. Emma Watson</h5>
+                    <p class="small text-muted mb-0">LSE London</p>
+                  </div>
+                </div>
+              </td>
+              <td>Corporate Finance, Audit, Taxation</td>
+              <td>12 Years</td>
+              <td class="fw-bold text-primary">$70/hr</td>
+              <td>One-on-One, Online</td>
+              <td><a href="tutor-details.html" class="btn btn-primary-custom btn-sm">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-6 bg-surface border-top">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge bg-primary text-white py-1 px-3 rounded-pill mb-3 small font-semibold">Success Stories</span>
+        <h2 class="h1">What Our Students Say</h2>
+        <p class="text-secondary max-w-600 mx-auto">Read how university students achieved their target grades with our
+          expert mentors.</p>
+      </div>
+
+      <div class="row g-4 justify-content-center responsive-grid-3-col">
+        <!-- Testimonial 1 -->
+        <div class="col-md-4">
+          <div class="dashboard-widget p-4 h-100 d-flex flex-column justify-content-between">
+            <p class="text-secondary mb-4">"The fluid dynamics calculations were stalling my mechanical engineering
+              degree progression. Michael Chang broke down CAD stresses and deflections in just 3 sessions. Boosted my
+              grade from C to A!"</p>
+            <div class="d-flex align-items-center gap-3">
+              <img class="rounded-circle border"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=60&h=60"
+                alt="Liam Peterson" style="width: 44px; height: 44px; object-fit: cover;">
+              <div>
+                <h5 class="mb-0 text-dark small">Liam Peterson</h5>
+                <p class="small text-muted mb-0">Sophomore MechEng Student</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="col-md-4">
+          <div class="dashboard-widget p-4 h-100 d-flex flex-column justify-content-between">
+            <p class="text-secondary mb-4">"Mastering convergence proofs in discrete math was extremely intimidating.
+              Dr. Sarah Jenkins used interactive whiteboards to map inductions step-by-step. Extremely professional and
+              patient."</p>
+            <div class="d-flex align-items-center gap-3">
+              <img class="rounded-circle border"
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=60&h=60"
+                alt="Sophia Lin" style="width: 44px; height: 44px; object-fit: cover;">
+              <div>
+                <h5 class="mb-0 text-dark small">Sophia Lin</h5>
+                <p class="small text-muted mb-0">Junior Computer Science Major</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="col-md-4">
+          <div class="dashboard-widget p-4 h-100 d-flex flex-column justify-content-between">
+            <p class="text-secondary mb-4">"LSE Advanced Econometrics was by far the hardest module in my commerce
+              course. Prof. Watson's double-entry and audit review guides were direct lifesavers. Highly recommend
+              booking her sessions!"</p>
+            <div class="d-flex align-items-center gap-3">
+              <img class="rounded-circle border"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=60&h=60"
+                alt="Alexander Vance" style="width: 44px; height: 44px; object-fit: cover;">
+              <div>
+                <h5 class="mb-0 text-dark small">Alexander Vance</h5>
+                <p class="small text-muted mb-0">Senior Commerce Student</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Resource Courses -->
+  <section class="py-6 bg-background border-top">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-5">
+        <div>
+          <h2 class="h1">Trending Course Material Packs</h2>
+          <p class="text-secondary">Study materials compiled by university mentors to accompany sessions.</p>
+        </div>
+        <a class="btn btn-secondary-custom" href="courses.html">Browse Resources</a>
+      </div>
+
+      <div class="row g-4 justify-content-center responsive-grid-3-col">
+        <!-- Resource Card 1 -->
+        <div class="col-md-4">
+          <div class="custom-card reveal-card p-4">
+            <span class="badge bg-info-bg text-info mb-3 d-inline-block small">Computer Science</span>
+            <h4 class="h5 mb-2">Algorithms & Complexities Study Guide</h4>
+            <p class="small text-muted mb-4">Complete review of big-O notation, sorting proofs, graph structures, and
+              dynamic programming examples.</p>
+            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+              <span class="text-secondary small">Created by: Dr. Jenkins</span>
+              <a href="course-details.html" class="fw-bold small text-primary">View Resource →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resource Card 2 -->
+        <div class="col-md-4">
+          <div class="custom-card reveal-card p-4">
+            <span class="badge bg-success-bg text-success mb-3 d-inline-block small">Engineering</span>
+            <h4 class="h5 mb-2">Structural Analysis Mechanics Handout</h4>
+            <p class="small text-muted mb-4">Practice problems covering truss dynamics, beam stress, bending load
+              formulas, and structural shear calculations.</p>
+            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+              <span class="text-secondary small">Created by: M. Chang</span>
+              <a href="course-details.html" class="fw-bold small text-primary">View Resource →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resource Card 3 -->
+        <div class="col-md-4">
+          <div class="custom-card reveal-card p-4">
+            <span class="badge bg-primary-custom text-white mb-3 d-inline-block small"
+              style="background-color: var(--secondary)">Commerce</span>
+            <h4 class="h5 mb-2">Advanced Financial Auditing Handbook</h4>
+            <p class="small text-muted mb-4">Comprehensive templates for cash flow statements, risk indicators, asset
+              evaluations, and auditing code.</p>
+            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+              <span class="text-secondary small">Created by: Prof. Watson</span>
+              <a href="course-details.html" class="fw-bold small text-primary">View Resource →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-lg-3 col-md-6">
+          <a class="brand-logo mb-3 d-inline-block" href="index.html">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              class="me-1">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+            </svg>
+            Academia<span>Tutor</span>
+          </a>
+          <p class="small text-muted mb-3">A modern tutoring platform connecting university students with qualified
+            tutors for personalized academic support.</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Academic Fields</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="engineering.html" class="footer-link">Engineering</a></li>
+            <li><a href="commerce.html" class="footer-link">Commerce</a></li>
+            <li><a href="science.html" class="footer-link">Sciences</a></li>
+            <li><a href="computer-science.html" class="footer-link">Computer Science</a></li>
+            <li><a href="mathematics.html" class="footer-link">Mathematics</a></li>
+            <li><a href="statistics.html" class="footer-link">Statistics</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Students</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="tutors.html" class="footer-link">Find a Tutor</a></li>
+            <li><a href="courses.html" class="footer-link">Resource Courses</a></li>
+            <li><a href="student-dashboard.html?panel=materials" class="footer-link">Learning Materials</a></li>
+            <li><a href="student-dashboard.html?panel=sessions" class="footer-link">My Sessions</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Tutors</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="signup.html?role=tutor" class="footer-link">Become a Tutor</a></li>
+            <li><a href="tutor-dashboard.html" class="footer-link">Tutor Dashboard</a></li>
+            <li><a href="tutor-dashboard.html?panel=availability" class="footer-link">Availability Manager</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-top pt-4 text-center text-muted small">
+        <p class="mb-0">© 2026 AcademiaTutor. ThemeForest Static HTML Template. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script src="assets/js/booking.js" defer></script>
+
+</body>
+
+</html>
+

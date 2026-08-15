@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Tutors - AcademiaTutor</title>
+  <meta name="description"
+    content="Search and filter verified university tutors. Sort by price, rating, experience, or department.">
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+
+  <script src="assets/js/theme-toggle.js"></script>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-custom" id="mainNavbar">
+    <div class="container">
+      <a class="brand-logo" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" class="me-1">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+          <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+        </svg>
+        Academia<span>Tutor</span>
+      </a>
+
+      <!-- Hamburger Toggle -->
+      <button class="navbar-toggler border-0 p-1 text-primary d-lg-none" type="button" id="mobileMenuToggle"
+        aria-controls="mobileNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <!-- Desktop Links -->
+      <div class="collapse navbar-collapse d-none d-lg-flex justify-content-between" id="desktopNavbarContent">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item dropdown-custom">
+            <a class="nav-link-custom" href="index.html">
+              Home
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                class="ms-1">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+            <div class="dropdown-menu-custom">
+              <a class="dropdown-item-custom" href="index.html">Home Option 1</a>
+              <a class="dropdown-item-custom" href="home-2.html">Home Option 2</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="tutors.html">Find a Tutor</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="subjects.html">Subjects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="courses.html">Courses</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="dashboard.html">Dashboard</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round"
+              stroke-linejoin="round"></svg>
+          </button>
+          <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
+          <a class="btn-secondary-custom" href="login.html">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer Navbar (Controlled by JS) -->
+  <div class="mobile-navbar-drawer d-lg-none" id="mobileNavbarContent">
+    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+      <a class="brand-logo text-primary" href="index.html">Academia<span>Tutor</span></a>
+      <div class="d-flex gap-2 align-items-center">
+        <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round"
+            stroke-linejoin="round"></svg>
+        </button>
+        <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
+      </div>
+    </div>
+    <div class="p-3">
+      <ul class="navbar-nav">
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="index.html">Home</a>
+          <div class="ps-3 mt-2">
+            <a class="d-block py-1 text-muted" href="index.html">Home Option 1</a>
+            <a class="d-block py-1 text-muted" href="home-2.html">Home Option 2</a>
+          </div>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="tutors.html">Find a Tutor</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="subjects.html">Subjects</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="courses.html">Courses</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="blog.html">Blog</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="dashboard.html">Dashboard</a>
+        </li>
+      </ul>
+      <div class="mt-4 d-grid gap-2">
+        <a class="btn-secondary-custom text-center" href="login.html">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Page Hero -->
+  <section class="py-6 bg-surface border-bottom">
+    <div class="container text-center">
+      <span class="badge bg-primary text-white px-3 py-2 rounded-pill mb-3 fw-bold">Elite Academic Network</span>
+      <h1 class="display-5 fw-extrabold text-dark mb-2">Find Your Ideal University Tutor</h1>
+      <p class="text-secondary max-w-600 mx-auto">Connect with verified subject-matter experts, alumni, and teaching
+        assistants for personalized 1-on-1 tutoring.</p>
+    </div>
+  </section>
+
+  <!-- Search & Directory Layout -->
+  <section class="py-5 bg-background">
+    <div class="container">
+      <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+          <h2 class="h5 mb-0 text-dark fw-bold" id="resultsCount">6 tutors found</h2>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+          <div class="d-flex justify-content-md-end align-items-center gap-2">
+            <label class="small text-secondary fw-semibold mb-0" for="sortBySelect">Sort By:</label>
+            <select class="form-select w-auto" id="sortBySelect">
+              <option value="recommended">Recommended</option>
+              <option value="rating">Highest Rated</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="experience">Most Experienced</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Sidebar Filter controls -->
+        <div class="col-lg-3">
+          <div class="dashboard-widget p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="h5 mb-0 text-primary">Filters</h3>
+              <a href="#" class="small text-muted" id="clearFiltersBtn">Clear Filters</a>
+            </div>
+
+            <form id="tutorFiltersForm">
+              <!-- Search box -->
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-secondary">Search Name</label>
+                <input type="text" class="form-control" id="filterSearch" placeholder="e.g. Jenkins">
+              </div>
+
+              <!-- Subject select -->
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-secondary">Subject Field</label>
+                <select class="form-select" id="filterSubject">
+                  <option value="all">All Subjects</option>
+                  <option value="engineering">Engineering</option>
+                  <option value="mathematics">Mathematics</option>
+                  <option value="computer-science">Computer Science</option>
+                  <option value="commerce">Commerce</option>
+                  <option value="statistics">Statistics</option>
+                </select>
+              </div>
+
+              <!-- Price range slider -->
+              <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="form-label small fw-semibold text-secondary mb-0">Max Price Rate</label>
+                  <span class="small fw-bold text-primary" id="priceIndicatorVal">$150</span>
+                </div>
+                <input type="range" class="form-range" id="filterPriceRange" min="20" max="150" value="150">
+              </div>
+
+              <!-- Rating Select -->
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-secondary">Minimum Rating</label>
+                <select class="form-select" id="filterRating">
+                  <option value="0">Any Rating</option>
+                  <option value="4.5">★ 4.5 & up</option>
+                  <option value="4.8">★ 4.8 & up</option>
+                  <option value="5.0">★ 5.0 only</option>
+                </select>
+              </div>
+
+              <!-- Experience years -->
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-secondary">Teaching Experience</label>
+                <select class="form-select" id="filterExperience">
+                  <option value="all">Any Experience</option>
+                  <option value="1-3">1 - 3 Years</option>
+                  <option value="4-7">4 - 7 Years</option>
+                  <option value="8+">8+ Years</option>
+                </select>
+              </div>
+
+              <!-- Level -->
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-secondary">Academic Level</label>
+                <select class="form-select" id="filterLevel">
+                  <option value="all">Any Level</option>
+                  <option value="undergraduate">Undergraduate</option>
+                  <option value="postgraduate">Postgraduate</option>
+                  <option value="exam-prep">Exam Preparation</option>
+                </select>
+              </div>
+
+              <!-- Format -->
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-secondary">Session Type</label>
+                <select class="form-select" id="filterSessionType">
+                  <option value="all">Any Format</option>
+                  <option value="one-on-one">One-on-One</option>
+                  <option value="group">Group Study</option>
+                </select>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tutors Grid -->
+        <div class="col-lg-9">
+          <div class="row g-4" id="tutorsGridContainer">
+            <!-- Tutor Card 1 -->
+            <div class="col-md-6 tutor-item-card" data-subject="mathematics" data-price="60" data-rating="4.9"
+              data-experience="9" data-level="postgraduate" data-type="one-on-one">
+              <div class="custom-card tutor-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <img class="tutor-card-img"
+                      src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=120"
+                      alt="Sarah Jenkins">
+                    <div>
+                      <h4 class="h5 mb-1 tutor-name">Dr. Sarah<span class="verified-badge">✓</span></h4>
+                      <p class="badge-subject">Mathematics / CS</p>
+                    </div>
+                  </div>
+                  <button class="favorite-btn btn p-1 text-muted">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-muted small mb-3">Stanford University PhD. Specializes in Advanced Calculus, Linear
+                  Algebra, and Stochastic models.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="rating-badge">★ 4.9 <span class="text-muted small">(124 reviews)</span></div>
+                  <div class="fw-bold text-primary">$60/hr</div>
+                </div>
+                <div class="row g-2 mt-auto">
+                  <div class="col-6">
+                    <a href="tutor-details.html" class="btn btn-secondary-custom w-100 py-2">Profile</a>
+                  </div>
+                  <div class="col-6">
+                    <a href="tutor-details.html?book=true" class="btn btn-primary-custom w-100 py-2">Book Session</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tutor Card 2 -->
+            <div class="col-md-6 tutor-item-card" data-subject="engineering" data-price="55" data-rating="4.8"
+              data-experience="5" data-level="undergraduate" data-type="group">
+              <div class="custom-card tutor-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <img class="tutor-card-img"
+                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=120"
+                      alt="Michael Chang">
+                    <div>
+                      <h4 class="h5 mb-1 tutor-name">Michael<span class="verified-badge">✓</span></h4>
+                      <p class="badge-subject">Engineering</p>
+                    </div>
+                  </div>
+                  <button class="favorite-btn btn p-1 text-muted">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-muted small mb-3">MIT Engineering Graduate. Guides students through CAD modeling, fluid
+                  mechanics, and truss analysis.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="rating-badge">★ 4.8 <span class="text-muted small">(98 reviews)</span></div>
+                  <div class="fw-bold text-primary">$55/hr</div>
+                </div>
+                <div class="row g-2 mt-auto">
+                  <div class="col-6">
+                    <a href="tutor-details.html" class="btn btn-secondary-custom w-100 py-2">Profile</a>
+                  </div>
+                  <div class="col-6">
+                    <a href="tutor-details.html?book=true" class="btn btn-primary-custom w-100 py-2">Book Session</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tutor Card 3 -->
+            <div class="col-md-6 tutor-item-card" data-subject="commerce" data-price="70" data-rating="5.0"
+              data-experience="12" data-level="exam-prep" data-type="one-on-one">
+              <div class="custom-card tutor-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <img class="tutor-card-img"
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120"
+                      alt="Emma Watson">
+                    <div>
+                      <h4 class="h5 mb-1 tutor-name">Prof. Emma<span class="verified-badge">✓</span></h4>
+                      <p class="badge-subject">Commerce / Eco</p>
+                    </div>
+                  </div>
+                  <button class="favorite-btn btn p-1 text-muted">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-muted small mb-3">Former London School of Economics professor. Experts in Financial
+                  Accounting, Audit reviews, and Macroeconomics.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="rating-badge">★ 5.0 <span class="text-muted small">(156 reviews)</span></div>
+                  <div class="fw-bold text-primary">$70/hr</div>
+                </div>
+                <div class="row g-2 mt-auto">
+                  <div class="col-6">
+                    <a href="tutor-details.html" class="btn btn-secondary-custom w-100 py-2">Profile</a>
+                  </div>
+                  <div class="col-6">
+                    <a href="tutor-details.html?book=true" class="btn btn-primary-custom w-100 py-2">Book Session</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tutor Card 4 -->
+            <div class="col-md-6 tutor-item-card" data-subject="computer-science" data-price="80" data-rating="5.0"
+              data-experience="15" data-level="postgraduate" data-type="one-on-one">
+              <div class="custom-card tutor-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <img class="tutor-card-img"
+                      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=120"
+                      alt="Dr. Alan Turing">
+                    <div>
+                      <h4 class="h5 mb-1 tutor-name">Dr. Alan<span class="verified-badge">✓</span></h4>
+                      <p class="badge-subject">Computer Science</p>
+                    </div>
+                  </div>
+                  <button class="favorite-btn btn p-1 text-muted">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-muted small mb-3">Cambridge PhD. Pioneer in theory of computation, automata proofs,
+                  complexity bounds, and cryptography.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="rating-badge">★ 5.0 <span class="text-muted small">(210 reviews)</span></div>
+                  <div class="fw-bold text-primary">$80/hr</div>
+                </div>
+                <div class="row g-2 mt-auto">
+                  <div class="col-6">
+                    <a href="tutor-details.html" class="btn btn-secondary-custom w-100 py-2">Profile</a>
+                  </div>
+                  <div class="col-6">
+                    <a href="tutor-details.html?book=true" class="btn btn-primary-custom w-100 py-2">Book Session</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tutor Card 5 -->
+            <div class="col-md-6 tutor-item-card" data-subject="statistics" data-price="45" data-rating="4.7"
+              data-experience="4" data-level="undergraduate" data-type="group">
+              <div class="custom-card tutor-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <img class="tutor-card-img"
+                      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=120"
+                      alt="Jessica Miller">
+                    <div>
+                      <h4 class="h5 mb-1 tutor-name">Jessica <span class="verified-badge">✓</span></h4>
+                      <p class="badge-subject">Statistics</p>
+                    </div>
+                  </div>
+                  <button class="favorite-btn btn p-1 text-muted">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-muted small mb-3">Columbia T.A. Leads undergraduate study blocks in probability curves,
+                  regressions, and SPSS metrics.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="rating-badge">★ 4.7 <span class="text-muted small">(45 reviews)</span></div>
+                  <div class="fw-bold text-primary">$45/hr</div>
+                </div>
+                <div class="row g-2 mt-auto">
+                  <div class="col-6">
+                    <a href="tutor-details.html" class="btn btn-secondary-custom w-100 py-2">Profile</a>
+                  </div>
+                  <div class="col-6">
+                    <a href="tutor-details.html?book=true" class="btn btn-primary-custom w-100 py-2">Book Session</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tutor Card 6 -->
+            <div class="col-md-6 tutor-item-card" data-subject="science" data-price="50" data-rating="4.6"
+              data-experience="6" data-level="undergraduate" data-type="one-on-one">
+              <div class="custom-card tutor-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <img class="tutor-card-img"
+                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=120"
+                      alt="David Vance">
+                    <div>
+                      <h4 class="h5 mb-1 tutor-name">David <span class="verified-badge">✓</span></h4>
+                      <p class="badge-subject">Sciences</p>
+                    </div>
+                  </div>
+                  <button class="favorite-btn btn p-1 text-muted">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-muted small mb-3">Yale MSc. Mentors college students on organic chemistry loops, kinetic
+                  physics, and cellular biology equations.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="rating-badge">★ 4.6 <span class="text-muted small">(72 reviews)</span></div>
+                  <div class="fw-bold text-primary">$50/hr</div>
+                </div>
+                <div class="row g-2 mt-auto">
+                  <div class="col-6">
+                    <a href="tutor-details.html" class="btn btn-secondary-custom w-100 py-2">Profile</a>
+                  </div>
+                  <div class="col-6">
+                    <a href="tutor-details.html?book=true" class="btn btn-primary-custom w-100 py-2">Book Session</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Tutor Application CTA -->
+  <section class="py-6 bg-surface border-top">
+    <div class="container">
+      <div class="dashboard-widget p-5 text-center max-w-800 mx-auto">
+        <h2 class="h3 mb-3">Passionate about Academic Coaching?</h2>
+        <p class="text-secondary mb-4">Join our elite network of college teaching assistants, researchers, and
+          professional mentors. Help university students excel while managing your own schedule.</p>
+        <a href="signup.html?role=tutor" class="btn btn-primary-custom px-4 py-3">Apply to Become a Tutor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Booking FAQs -->
+  <section class="py-6 bg-background border-top">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="h1">Tutor Booking FAQs</h2>
+        <p class="text-secondary max-w-600 mx-auto">Answers to common questions about finding and scheduling sessions
+          with our tutors.</p>
+      </div>
+
+      <div class="accordion max-w-800 mx-auto" id="tutorFaqAccordion">
+        <!-- FAQ Item 1 -->
+        <div class="accordion-item border rounded mb-3 overflow-hidden">
+          <h3 class="accordion-header" id="faqHeadingOne">
+            <button class="accordion-button collapsed fw-bold text-dark py-3" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqCollapseOne" aria-expanded="false" aria-controls="faqCollapseOne">
+              How are tutors verified?
+            </button>
+          </h3>
+          <div id="faqCollapseOne" class="accordion-collapse collapse" aria-labelledby="faqHeadingOne"
+            data-bs-parent="#tutorFaqAccordion">
+            <div class="accordion-body text-secondary small pt-0 pb-3">
+              All tutors undergo rigorous academic audits, including university transcript reviews, degree
+              authentication, identity checks, and live mock teaching sessions evaluated by our subject experts.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="accordion-item border rounded mb-3 overflow-hidden">
+          <h3 class="accordion-header" id="faqHeadingTwo">
+            <button class="accordion-button collapsed fw-bold text-dark py-3" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+              What is the online session format?
+            </button>
+          </h3>
+          <div id="faqCollapseTwo" class="accordion-collapse collapse" aria-labelledby="faqHeadingTwo"
+            data-bs-parent="#tutorFaqAccordion">
+            <div class="accordion-body text-secondary small pt-0 pb-3">
+              Sessions are hosted online using our high-definition interactive classroom portal. It features screen
+              sharing, video/audio calls, a virtual shared whiteboard, and a real-time collaborative code editor.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="accordion-item border rounded mb-3 overflow-hidden">
+          <h3 class="accordion-header" id="faqHeadingThree">
+            <button class="accordion-button collapsed fw-bold text-dark py-3" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+              Can I cancel or reschedule a scheduled session?
+            </button>
+          </h3>
+          <div id="faqCollapseThree" class="accordion-collapse collapse" aria-labelledby="faqHeadingThree"
+            data-bs-parent="#tutorFaqAccordion">
+            <div class="accordion-body text-secondary small pt-0 pb-3">
+              Yes, you can manage all your bookings directly from your student dashboard. Rescheduling or cancelling a
+              session is completely free up to 24 hours prior to the scheduled lesson time.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="accordion-item border rounded mb-3 overflow-hidden">
+          <h3 class="accordion-header" id="faqHeadingFour">
+            <button class="accordion-button collapsed fw-bold text-dark py-3" type="button" data-bs-toggle="collapse"
+              data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
+              Is there an academic satisfaction guarantee?
+            </button>
+          </h3>
+          <div id="faqCollapseFour" class="accordion-collapse collapse" aria-labelledby="faqHeadingFour"
+            data-bs-parent="#tutorFaqAccordion">
+            <div class="accordion-body text-secondary small pt-0 pb-3">
+              Absolutely. If you are not satisfied with your initial session, we will match you with a different
+              specialist tutor and fund the cost of your next lesson.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+          <a class="brand-logo mb-3 d-inline-block" href="index.html">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              class="me-1">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+            </svg>
+            Academia<span>Tutor</span>
+          </a>
+          <p class="small text-muted">A modern tutoring platform connecting university students with qualified tutors
+            for personalized academic support.</p>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="footer-title">Academic Fields</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="engineering.html" class="footer-link">Engineering</a></li>
+            <li><a href="commerce.html" class="footer-link">Commerce</a></li>
+            <li><a href="science.html" class="footer-link">Sciences</a></li>
+            <li><a href="computer-science.html" class="footer-link">Computer Science</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="footer-title">Students</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="tutors.html" class="footer-link">Find a Tutor</a></li>
+            <li><a href="courses.html" class="footer-link">Courses</a></li>
+            <li><a href="student-dashboard.html" class="footer-link">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="footer-title">Tutors</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="signup.html?role=tutor" class="footer-link">Become a Tutor</a></li>
+            <li><a href="tutor-dashboard.html" class="footer-link">Tutor Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top pt-4 text-center text-muted small">
+        <p class="mb-0">© 2026 AcademiaTutor. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script src="assets/js/tutor-filters.js" defer></script>
+
+</body>
+
+</html>

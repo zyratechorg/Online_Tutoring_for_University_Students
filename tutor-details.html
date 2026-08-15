@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Sarah Jenkins - Mathematics Tutor - AcademiaTutor</title>
+  <meta name="description" content="View tutor qualifications, student testimonials, and schedule online sessions with Dr. Sarah Jenkins.">
+  
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  
+  <script src="assets/js/theme-toggle.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-custom" id="mainNavbar">
+    <div class="container">
+      <a class="brand-logo" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="me-1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        Academia<span>Tutor</span>
+      </a>
+      
+      <!-- Hamburger Toggle -->
+      <button class="navbar-toggler border-0 p-1 text-primary d-lg-none" type="button" id="mobileMenuToggle" aria-controls="mobileNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <!-- Desktop Links -->
+      <div class="collapse navbar-collapse d-none d-lg-flex justify-content-between" id="desktopNavbarContent">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item dropdown-custom">
+            <a class="nav-link-custom" href="index.html">
+              Home
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="ms-1"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="dropdown-menu-custom">
+              <a class="dropdown-item-custom" href="index.html">Home Option 1</a>
+              <a class="dropdown-item-custom" href="home-2.html">Home Option 2</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="tutors.html">Find a Tutor</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="subjects.html">Subjects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="courses.html">Courses</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="dashboard.html">Dashboard</a>
+          </li>
+        </ul>
+        
+        <div class="d-flex align-items-center gap-2">
+          <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+          <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
+          <a class="btn-secondary-custom" href="login.html">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer Navbar (Controlled by JS) -->
+  <div class="mobile-navbar-drawer d-lg-none" id="mobileNavbarContent">
+    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+      <a class="brand-logo text-primary" href="index.html">Academia<span>Tutor</span></a>
+      <div class="d-flex gap-2 align-items-center">
+        <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
+      </div>
+    </div>
+    <div class="p-3">
+      <ul class="navbar-nav">
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="index.html">Home</a>
+          <div class="ps-3 mt-2">
+            <a class="d-block py-1 text-muted" href="index.html">Home Option 1</a>
+            <a class="d-block py-1 text-muted" href="home-2.html">Home Option 2</a>
+          </div>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="tutors.html">Find a Tutor</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="subjects.html">Subjects</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="courses.html">Courses</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="blog.html">Blog</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="dashboard.html">Dashboard</a>
+        </li>
+      </ul>
+      <div class="mt-4 d-grid gap-2">
+        <a class="btn-secondary-custom text-center" href="login.html">Sign In</a>
+      </div>
+    </div>
+  </div>
+  
+
+<!-- Profile Details Layout -->
+  <section class="py-5 bg-background">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Main Profile Info -->
+        <div class="col-lg-8">
+          <div class="dashboard-widget p-4 mb-4">
+            <div class="d-flex flex-column flex-md-row gap-4 align-items-center align-items-md-start">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150" alt="Sarah Jenkins" class="rounded-circle border" style="width: 120px; height: 120px; object-fit: cover;">
+              <div class="text-center text-md-start flex-grow-1">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center align-items-md-start mb-2">
+                  <div>
+                    <h1 class="h3 mb-1" id="tutorProfileName">Dr. Sarah Jenkins <span class="verified-badge">✓</span></h1>
+                    <p class="text-primary fw-semibold mb-0">Mathematics & Computer Science Mentor</p>
+                  </div>
+                  <div class="mt-2 mt-md-0">
+                    <span class="fs-4 fw-bold text-primary" id="tutorProfileRate">$60/hr</span>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-3 small text-muted mb-3">
+                  <span class="d-flex align-items-center gap-1">★ 4.9 (124 reviews)</span>
+                  <span>|</span>
+                  <span>9 Years Experience</span>
+                  <span>|</span>
+                  <span>Stanford University PhD</span>
+                </div>
+                <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+                  <span class="badge-subject">Calculus</span>
+                  <span class="badge-subject">Linear Algebra</span>
+                  <span class="badge-subject">Algorithms</span>
+                  <span class="badge-subject">Machine Learning</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic Biography -->
+          <div class="dashboard-widget p-4 mb-4">
+            <h3 class="h5 mb-3 text-primary">About Me</h3>
+            <p>I am an associate scholar and private tutor specializing in university-level Mathematics and computer sciences. Having finished my Doctoral degree at Stanford University, I understand the challenges of complex curricula and aim to break down mathematical paradigms into structured, approachable steps.</p>
+            <p class="mb-0">Whether you are preparing for terminal engineering exams, struggling with algorithmic proofs, or seeking direction for your data science thesis, I tailor each session to your target academic goals.</p>
+          </div>
+
+          <!-- Teaching Experience & Credentials -->
+          <div class="dashboard-widget p-4 mb-4">
+            <h3 class="h5 mb-3 text-primary">Credentials & Education</h3>
+            <ul class="list-unstyled d-grid gap-3">
+              <li class="d-flex gap-3 align-items-start">
+                <div class="bg-primary text-white p-2 rounded-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div>
+                  <h6 class="mb-0 fw-bold">Ph.D. in Computational Mathematics</h6>
+                  <p class="small text-muted mb-0">Stanford University (2018 - 2022)</p>
+                </div>
+              </li>
+              <li class="d-flex gap-3 align-items-start">
+                <div class="bg-primary text-white p-2 rounded-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div>
+                  <h6 class="mb-0 fw-bold">M.Sc. in Computer Science</h6>
+                  <p class="small text-muted mb-0">UC Berkeley (2016 - 2018)</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Reviews List -->
+          <div class="dashboard-widget p-4">
+            <h3 class="h5 mb-4 text-primary">Student Reviews</h3>
+            
+            <div class="d-flex gap-3 align-items-start border-bottom pb-3 mb-3">
+              <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px; min-width: 40px;">JS</div>
+              <div>
+                <div class="d-flex justify-content-between mb-1">
+                  <h6 class="mb-0 fw-bold">Jonathan S. <span class="text-warning">★★★★★</span></h6>
+                  <span class="small text-muted">Aug 10, 2026</span>
+                </div>
+                <p class="small mb-0">Dr. Jenkins helped me prepare for my Real Analysis final exam. She explained complex epsilon-delta proofs with great clarity. Highly recommend!</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 align-items-start">
+              <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px; min-width: 40px;">AM</div>
+              <div>
+                <div class="d-flex justify-content-between mb-1">
+                  <h6 class="mb-0 fw-bold">Amanda M. <span class="text-warning">★★★★★</span></h6>
+                  <span class="small text-muted">Jul 28, 2026</span>
+                </div>
+                <p class="small mb-0">Outstanding sessions! We went through Python dynamic programming structures and graph matrices. Extremely intelligent approach.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Booking Trigger Card -->
+        <div class="col-lg-4">
+          <div class="dashboard-widget p-4 text-center sticky-top" style="top: 90px; z-index: 10;">
+            <h4 class="h5 text-primary mb-3">Schedule a Session</h4>
+            <p class="text-muted small mb-4">Book a virtual 1-on-1 session to discuss your homework, syllabus problems, or exam review.</p>
+            
+            <button class="btn btn-primary-custom w-100 py-3 mb-2" data-bs-toggle="modal" data-bs-target="#bookingWizardModal" id="openBookingModalBtn">
+              Book a Session
+            </button>
+            <a href="student-dashboard.html?panel=messages" class="btn btn-secondary-custom w-100 py-3">Send Message</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-step Booking Modal -->
+  <div class="modal fade" id="bookingWizardModal" tabindex="-1" aria-labelledby="bookingWizardModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="background-color: var(--surface); color: var(--text-primary);">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title" id="bookingWizardModalLabel">Book a Session with Dr. Jenkins</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Step indicator progress bar -->
+          <div class="progress mb-4" style="height: 6px;">
+            <div class="progress-bar bg-primary" id="bookingProgressBar" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+
+          <!-- STEP 1: Select Subject -->
+          <div class="booking-step-panel" data-step="1">
+            <h4 class="h5 mb-3">Step 1: Choose Your Subject Area</h4>
+            <div class="mb-3">
+              <label class="form-label text-secondary small fw-semibold">Select Specialization</label>
+              <select class="form-select" id="bookingSubjectSelect">
+                <option value="" disabled selected>-- Choose Topic --</option>
+                <option value="calculus">Calculus / Real Analysis</option>
+                <option value="linear-algebra">Linear Algebra</option>
+                <option value="algorithms">Computer Science Algorithms</option>
+                <option value="machine-learning">Machine Learning Foundations</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- STEP 2: Select Date (Calendar) -->
+          <div class="booking-step-panel" data-step="2" style="display:none;">
+            <h4 class="h5 mb-3">Step 2: Choose Available Date</h4>
+            <div class="border rounded p-3 mb-3 bg-background">
+              <div id="bookingCalendarGrid" class="calendar-grid">
+                <!-- Days generated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: Select Time Slots -->
+          <div class="booking-step-panel" data-step="3" style="display:none;">
+            <h4 class="h5 mb-3">Step 3: Select Available Time</h4>
+            <div class="row g-2">
+              <div class="col-6 col-sm-4"><div class="time-slot" data-time="09:00 AM">09:00 AM</div></div>
+              <div class="col-6 col-sm-4"><div class="time-slot" data-time="11:30 AM">11:30 AM</div></div>
+              <div class="col-6 col-sm-4"><div class="time-slot" data-time="02:00 PM">02:00 PM</div></div>
+              <div class="col-6 col-sm-4"><div class="time-slot" data-time="04:30 PM">04:30 PM</div></div>
+            </div>
+          </div>
+
+          <!-- STEP 4: Session Duration -->
+          <div class="booking-step-panel" data-step="4" style="display:none;">
+            <h4 class="h5 mb-3">Step 4: Select Session Length</h4>
+            <div class="d-flex gap-3 justify-content-center">
+              <button class="btn btn-secondary-custom duration-select-btn" data-duration="30">30 Mins</button>
+              <button class="btn btn-primary-custom duration-select-btn active" data-duration="60">60 Mins</button>
+              <button class="btn btn-secondary-custom duration-select-btn" data-duration="90">90 Mins</button>
+            </div>
+          </div>
+
+          <!-- STEP 5: Session Details fields -->
+          <div class="booking-step-panel" data-step="5" style="display:none;">
+            <h4 class="h5 mb-3">Step 5: Provide Course & Goals</h4>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-semibold text-secondary">Topic / Title *</label>
+                <input type="text" class="form-control" id="bookingTopic" placeholder="e.g. Matrix Eigenvalues review" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-semibold text-secondary">Course Code / Subject Name</label>
+                <input type="text" class="form-control" id="bookingCourse" placeholder="e.g. Math 201">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-secondary">Academic Level</label>
+              <select class="form-select" id="bookingLevel">
+                <option value="undergraduate">Undergraduate Study</option>
+                <option value="postgraduate">Postgraduate</option>
+                <option value="exam-prep">Exam Preparation</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-secondary">Notes or Learning Goals</label>
+              <textarea class="form-control" id="bookingNotes" rows="3" placeholder="Briefly specify what challenges you are facing."></textarea>
+            </div>
+          </div>
+
+          <!-- STEP 6: Review -->
+          <div class="booking-step-panel" data-step="6" style="display:none;">
+            <h4 class="h5 mb-3">Step 6: Review & Confirm</h4>
+            <div class="border rounded p-3 bg-background">
+              <div class="row gy-2 small">
+                <div class="col-6"><strong>Tutor:</strong> <span id="summaryTutorName">Dr. Jenkins</span></div>
+                <div class="col-6"><strong>Subject:</strong> <span id="summarySubject">MATH</span></div>
+                <div class="col-6"><strong>Scheduled Date:</strong> <span id="summaryDate">-</span></div>
+                <div class="col-6"><strong>Time Slot:</strong> <span id="summaryTime">-</span></div>
+                <div class="col-6"><strong>Duration:</strong> <span id="summaryDuration">-</span></div>
+                <div class="col-6"><strong>Total Price:</strong> <span id="summaryPrice" class="text-primary fw-bold">-</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top d-flex justify-content-between">
+          <button type="button" class="btn btn-secondary-custom" id="bookingPrevBtn">Back</button>
+          <button type="button" class="btn btn-primary-custom" id="bookingNextBtn">Next Step</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4 mb-5 text-start">
+        <div class="col-lg-3 col-md-6">
+          <a class="brand-logo mb-3 d-inline-block" href="index.html">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="me-1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            Academia<span>Tutor</span>
+          </a>
+          <p class="small text-muted mb-3">A modern tutoring platform connecting university students with qualified tutors for personalized academic support.</p>
+          <div class="d-flex gap-2">
+            <a class="social-icon" href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a class="social-icon" href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+            <a class="social-icon" href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Academic Fields</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="engineering.html" class="footer-link">Engineering</a></li>
+            <li><a href="commerce.html" class="footer-link">Commerce & Accounting</a></li>
+            <li><a href="science.html" class="footer-link">Sciences</a></li>
+            <li><a href="computer-science.html" class="footer-link">Computer Science</a></li>
+            <li><a href="mathematics.html" class="footer-link">Mathematics</a></li>
+            <li><a href="statistics.html" class="footer-link">Statistics</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Students</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="tutors.html" class="footer-link">Find a Tutor</a></li>
+            <li><a href="courses.html" class="footer-link">Browse Resource Courses</a></li>
+            <li><a href="student-dashboard.html?panel=materials" class="footer-link">Learning Materials</a></li>
+            <li><a href="student-dashboard.html?panel=sessions" class="footer-link">My Sessions</a></li>
+            <li><a href="contact.html" class="footer-link">Support & FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Tutors</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="signup.html?role=tutor" class="footer-link">Become a Tutor</a></li>
+            <li><a href="tutor-dashboard.html" class="footer-link">Tutor Dashboard</a></li>
+            <li><a href="tutor-dashboard.html?panel=availability" class="footer-link">Availability Manager</a></li>
+            <li><a href="contact.html" class="footer-link">Tutor Support Channel</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-top pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center text-muted small">
+        <p class="mb-0">© 2026 AcademiaTutor. All rights reserved.</p>
+        <div class="d-flex gap-3 mt-2 mt-md-0">
+          <a href="#" class="text-muted">Privacy Policy</a>
+          <a href="#" class="text-muted">Terms of Service</a>
+          <a href="#" class="text-muted">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script src="assets/js/booking.js" defer></script>
+
+</body>
+</html>
+

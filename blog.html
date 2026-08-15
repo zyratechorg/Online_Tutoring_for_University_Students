@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Blog - AcademiaTutor</title>
+  
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  
+  <script src="assets/js/theme-toggle.js"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-custom" id="mainNavbar">
+    <div class="container">
+      <a class="brand-logo" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="me-1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        Academia<span>Tutor</span>
+      </a>
+      
+      <!-- Hamburger Toggle -->
+      <button class="navbar-toggler border-0 p-1 text-primary d-lg-none" type="button" id="mobileMenuToggle" aria-controls="mobileNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <!-- Desktop Links -->
+      <div class="collapse navbar-collapse d-none d-lg-flex justify-content-between" id="desktopNavbarContent">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item dropdown-custom">
+            <a class="nav-link-custom" href="index.html">
+              Home
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="ms-1"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="dropdown-menu-custom">
+              <a class="dropdown-item-custom" href="index.html">Home Option 1</a>
+              <a class="dropdown-item-custom" href="home-2.html">Home Option 2</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="tutors.html">Find a Tutor</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="subjects.html">Subjects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="courses.html">Courses</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="blog.html">Blog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link-custom" href="dashboard.html">Dashboard</a>
+          </li>
+        </ul>
+        
+        <div class="d-flex align-items-center gap-2">
+          <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+          <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
+          <a class="btn-secondary-custom" href="login.html">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer Navbar (Controlled by JS) -->
+  <div class="mobile-navbar-drawer d-lg-none" id="mobileNavbarContent">
+    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+      <a class="brand-logo text-primary" href="index.html">Academia<span>Tutor</span></a>
+      <div class="d-flex gap-2 align-items-center">
+        <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
+      </div>
+    </div>
+    <div class="p-3">
+      <ul class="navbar-nav">
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="index.html">Home</a>
+          <div class="ps-3 mt-2">
+            <a class="d-block py-1 text-muted" href="index.html">Home Option 1</a>
+            <a class="d-block py-1 text-muted" href="home-2.html">Home Option 2</a>
+          </div>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="tutors.html">Find a Tutor</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="subjects.html">Subjects</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="courses.html">Courses</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="blog.html">Blog</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item py-2 border-bottom">
+          <a class="nav-link-custom d-block" href="dashboard.html">Dashboard</a>
+        </li>
+      </ul>
+      <div class="mt-4 d-grid gap-2">
+        <a class="btn-secondary-custom text-center" href="login.html">Sign In</a>
+      </div>
+    </div>
+  </div>
+  
+
+<!-- Blog Listing -->
+  <section class="py-5 bg-background">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h1 class="h2 mb-1">Academic Advice & Blog</h1>
+        <p class="text-secondary max-w-600 mx-auto">Study strategies, homework tips, and department insights curated by top university mentors.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Blog post 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=400&h=220" alt="Students studying in library" style="object-fit: cover; height: 200px;">
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <span class="text-primary small fw-bold mb-2 d-inline-block">Study Strategies</span>
+                <h3 class="h5 mb-2">How to Conquer University Calculus Exams</h3>
+                <p class="small text-muted mb-4">Discover the 4 key convergence tests and integrals tricks that are tested in every college midterm.</p>
+              </div>
+              <a href="blog-details.html" class="fw-bold small text-primary align-self-start mt-auto">Read Article →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog post 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400&h=220" alt="Online lesson screen" style="object-fit: cover; height: 200px;">
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <span class="text-primary small fw-bold mb-2 d-inline-block">Online Learning</span>
+                <h3 class="h5 mb-2">Preparing for Virtual Coding Bootcamps</h3>
+                <p class="small text-muted mb-4">Set up local variables, debug terminal lines, and learn to document database schemas efficiently.</p>
+              </div>
+              <a href="blog-details.html" class="fw-bold small text-primary align-self-start mt-auto">Read Article →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog post 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400&h=220" alt="Students in study room" style="object-fit: cover; height: 200px;">
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <span class="text-primary small fw-bold mb-2 d-inline-block">Career Guidance</span>
+                <h3 class="h5 mb-2">Transitioning from Commerce to Audit</h3>
+                <p class="small text-muted mb-4">Understanding real audit indicators, reporting formats, corporate regulations, and certification milestones.</p>
+              </div>
+              <a href="blog-details.html" class="fw-bold small text-primary align-self-start mt-auto">Read Article →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog post 4 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=400&h=220" alt="Discrete Math calculations" style="object-fit: cover; height: 200px;">
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <span class="text-primary small fw-bold mb-2 d-inline-block">Mathematics</span>
+                <h3 class="h5 mb-2">Mastering Discrete Mathematics Proofs</h3>
+                <p class="small text-muted mb-4">Learn step-by-step structures for mathematical induction, pigeonhole principles, and graph theory proofs.</p>
+              </div>
+              <a href="blog-details.html" class="fw-bold small text-primary align-self-start mt-auto">Read Article →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog post 5 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=400&h=220" alt="Coding on screen" style="object-fit: cover; height: 200px;">
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <span class="text-primary small fw-bold mb-2 d-inline-block">Computer Science</span>
+                <h3 class="h5 mb-2">Top 5 Git Practices for CS Undergrads</h3>
+                <p class="small text-muted mb-4">Understand merge vs rebase patterns, clean commit messages, local branching, and conflict resolution.</p>
+              </div>
+              <a href="blog-details.html" class="fw-bold small text-primary align-self-start mt-auto">Read Article →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blog post 6 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=400&h=220" alt="Engineering laboratory equipment" style="object-fit: cover; height: 200px;">
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+              <div>
+                <span class="text-primary small fw-bold mb-2 d-inline-block">Engineering</span>
+                <h3 class="h5 mb-2">Writing A-Grade Engineering Lab Reports</h3>
+                <p class="small text-muted mb-4">A complete checklist on report styling, diagram labels, uncertainty calculations, and results discussions.</p>
+              </div>
+              <a href="blog-details.html" class="fw-bold small text-primary align-self-start mt-auto">Read Article →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>  <!-- Footer Section -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4 mb-5 text-start">
+        <div class="col-lg-3 col-md-6">
+          <a class="brand-logo mb-3 d-inline-block" href="index.html">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="me-1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+            Academia<span>Tutor</span>
+          </a>
+          <p class="small text-muted mb-3">A modern tutoring platform connecting university students with qualified tutors for personalized academic support.</p>
+          <div class="d-flex gap-2">
+            <a class="social-icon" href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a class="social-icon" href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+            <a class="social-icon" href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Academic Fields</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="engineering.html" class="footer-link">Engineering</a></li>
+            <li><a href="commerce.html" class="footer-link">Commerce & Accounting</a></li>
+            <li><a href="science.html" class="footer-link">Sciences</a></li>
+            <li><a href="computer-science.html" class="footer-link">Computer Science</a></li>
+            <li><a href="mathematics.html" class="footer-link">Mathematics</a></li>
+            <li><a href="statistics.html" class="footer-link">Statistics</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Students</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="tutors.html" class="footer-link">Find a Tutor</a></li>
+            <li><a href="courses.html" class="footer-link">Browse Resource Courses</a></li>
+            <li><a href="student-dashboard.html?panel=materials" class="footer-link">Learning Materials</a></li>
+            <li><a href="student-dashboard.html?panel=sessions" class="footer-link">My Sessions</a></li>
+            <li><a href="contact.html" class="footer-link">Support & FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Tutors</h5>
+          <ul class="list-unstyled text-muted small">
+            <li><a href="signup.html?role=tutor" class="footer-link">Become a Tutor</a></li>
+            <li><a href="tutor-dashboard.html" class="footer-link">Tutor Dashboard</a></li>
+            <li><a href="tutor-dashboard.html?panel=availability" class="footer-link">Availability Manager</a></li>
+            <li><a href="contact.html" class="footer-link">Tutor Support Channel</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-top pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center text-muted small">
+        <p class="mb-0">© 2026 AcademiaTutor. All rights reserved.</p>
+        <div class="d-flex gap-3 mt-2 mt-md-0">
+          <a href="#" class="text-muted">Privacy Policy</a>
+          <a href="#" class="text-muted">Terms of Service</a>
+          <a href="#" class="text-muted">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+
+</body>
+</html>
+

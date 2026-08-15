@@ -1,0 +1,115 @@
+[data-theme="dark"] {
+  --background: #0B1120;
+  --surface: #111827;
+  --surface-rgb: 17, 24, 39;
+  --card-surface: #1E293B;
+  
+  --primary: #60A5FA;
+  --primary-hover: #93c5fd;
+  --primary-rgb: 96, 165, 250;
+  --secondary: #818CF8;
+  --secondary-hover: #a5b4fc;
+  --secondary-rgb: 129, 140, 248;
+  
+  --accent: #FBBF24;
+  --accent-hover: #fcd34d;
+  
+  --success: #4ADE80;
+  --success-bg: rgba(74, 222, 128, 0.1);
+  --info: #22D3EE;
+  --info-bg: rgba(34, 211, 238, 0.1);
+  --danger: #F87171;
+  --danger-bg: rgba(248, 113, 113, 0.1);
+  
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-light: #64748B;
+  --border: #334155;
+  --border-rgb: 51, 65, 85;
+}
+
+[data-theme="dark"] .btn-secondary-custom {
+  color: var(--text-primary) !important;
+  border-color: var(--border);
+}
+[data-theme="dark"] .btn-secondary-custom:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--text-primary);
+}
+
+[data-theme="dark"] .message-received {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .message-sent {
+  color: #0F172A !important;
+}
+
+[data-theme="dark"] .calendar-day {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="dark"] .hero-quick-tag {
+  background-color: rgba(96, 165, 250, 0.08);
+}
+
+[data-theme="dark"] .brand-logo img {
+  filter: brightness(0) invert(1);
+}
+
+/* Dark Mode Text Compatibility Overrides */
+[data-theme="dark"] .text-dark,
+[data-theme="dark"] .text-black,
+[data-theme="dark"] .text-dark-emphasis {
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .text-secondary {
+  color: var(--text-secondary) !important;
+}
+[data-theme="dark"] .text-muted {
+  color: var(--text-light) !important;
+}
+
+/* Dark Mode Input Elements Compatibility */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .hero-search-input {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus,
+[data-theme="dark"] .hero-search-input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25) !important;
+}
+[data-theme="dark"] .form-control::placeholder {
+  color: var(--text-light) !important;
+}
+
+/* Dark Mode Table Overrides */
+[data-theme="dark"] .custom-table th {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border) !important;
+}
+[data-theme="dark"] .custom-table td {
+  color: var(--text-secondary) !important;
+  border-bottom-color: var(--border) !important;
+}
+[data-theme="dark"] .custom-table tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Dark Mode Accordion Custom Adaptations */
+[data-theme="dark"] .accordion-button {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .accordion-button:not(.collapsed) {
+  background-color: rgba(96, 165, 250, 0.08) !important;
+  color: var(--primary) !important;
+}
+[data-theme="dark"] .accordion-button::after {
+  filter: invert(1) grayscale(1) brightness(2) !important;
+}

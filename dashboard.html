@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - AcademiaTutor</title>
+  <meta name="description" content="Browse tutor profiles, book online video sessions, track session histories, and download shared study material.">
+  
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  
+  <script src="assets/js/theme-toggle.js"></script>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom" id="mainNavbar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="brand-logo" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="me-1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        Academia<span>Tutor</span>
+      </a>
+      
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Container Layout -->
+  <div class="dashboard-container">
+    <!-- Sidebar Controls -->
+    <aside class="dashboard-sidebar">
+      <a href="#" class="dashboard-sidebar-link active" data-panel="browse-tutors">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Browse Tutors
+      </a>
+      <a href="#" class="dashboard-sidebar-link" data-panel="book-session">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Video Session
+      </a>
+      <a href="#" class="dashboard-sidebar-link" data-panel="session-history">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Session History
+      </a>
+      <a href="#" class="dashboard-sidebar-link" data-panel="study-notes">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Shared Study Notes
+      </a>
+    </aside>
+
+    <!-- Main panels view -->
+    <main class="dashboard-content">
+      <!-- PANEL 1: Browse Tutors -->
+      <section id="browse-tutors" class="dashboard-panel">
+        <div class="row align-items-center mb-4">
+          <div class="col-md-6">
+            <h2 class="h4 mb-1">Browse Tutor Profiles</h2>
+            <p class="text-muted small mb-0">Browse university specialists by department or major.</p>
+          </div>
+          <div class="col-md-6 mt-2 mt-md-0">
+            <select class="form-select w-auto ms-md-auto" id="browseSubjectSelect" onchange="filterTutorsBySubject(this.value)">
+              <option value="all">All Departments</option>
+              <option value="mathematics">Mathematics</option>
+              <option value="computer-science">Computer Science</option>
+              <option value="engineering">Engineering</option>
+              <option value="commerce">Commerce</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-4" id="tutorsContainer">
+          <!-- Tutor card 1 -->
+          <div class="col-md-6 tutor-card-item" data-subject="mathematics">
+            <div class="custom-card p-4">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=80" alt="Sarah Jenkins" class="rounded-circle border" style="width: 50px; height: 50px; object-fit: cover;">
+                <div>
+                  <h5 class="mb-1 text-dark small fw-bold">Dr. Sarah Jenkins <span class="verified-badge">✓</span></h5>
+                  <p class="badge-subject mb-0">Mathematics</p>
+                </div>
+              </div>
+              <p class="small text-muted mb-3">Stanford PhD. Specializes in advanced calculus, discrete proofs, and matrix logic.</p>
+              <div class="d-flex justify-content-between align-items-center mt-auto">
+                <span class="fw-bold text-primary">$60/hr</span>
+                <button class="btn btn-primary-custom btn-sm py-1 px-3" onclick="triggerBookingModal('Dr. Sarah Jenkins', 60)">Book Session</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tutor card 2 -->
+          <div class="col-md-6 tutor-card-item" data-subject="engineering">
+            <div class="custom-card p-4">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=80" alt="Michael Chang" class="rounded-circle border" style="width: 50px; height: 50px; object-fit: cover;">
+                <div>
+                  <h5 class="mb-1 text-dark small fw-bold">Michael Chang <span class="verified-badge">✓</span></h5>
+                  <p class="badge-subject mb-0">Engineering</p>
+                </div>
+              </div>
+              <p class="small text-muted mb-3">MIT Graduate. Supports solid mechanics, fluid dynamics, and stress analysis.</p>
+              <div class="d-flex justify-content-between align-items-center mt-auto">
+                <span class="fw-bold text-primary">$55/hr</span>
+                <button class="btn btn-primary-custom btn-sm py-1 px-3" onclick="triggerBookingModal('Michael Chang', 55)">Book Session</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: Book Session -->
+      <section id="book-session" class="dashboard-panel" style="display:none;">
+        <h2 class="h4 mb-4">Book Video Session</h2>
+        <div class="dashboard-widget p-4" style="max-width: 600px; margin: 0 auto;">
+          <form id="dashboardBookingForm" onsubmit="event.preventDefault(); submitDashboardBooking();">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Tutor Name</label>
+              <input type="text" class="form-control" id="bookingTutorName" readonly value="Dr. Sarah Jenkins">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Subject area</label>
+              <select class="form-select" id="bookingSubject" required>
+                <option value="mathematics">Mathematics</option>
+                <option value="computer-science">Computer Science</option>
+                <option value="engineering">Engineering</option>
+                <option value="commerce">Commerce</option>
+              </select>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-semibold">Date</label>
+                <input type="date" class="form-control" id="bookingDate" required min="2026-08-15">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small fw-semibold">Time Slot</label>
+                <select class="form-select" id="bookingTimeSlot" required>
+                  <option value="09:00 AM">09:00 AM</option>
+                  <option value="11:30 AM">11:30 AM</option>
+                  <option value="02:00 PM">02:00 PM</option>
+                  <option value="04:30 PM">04:30 PM</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary-custom w-100 py-3 mt-3" type="submit">Schedule Video Class</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- PANEL 3: Session History -->
+      <section id="session-history" class="dashboard-panel" style="display:none;">
+        <h2 class="h4 mb-4">Session History & Logs</h2>
+        <div class="dashboard-widget p-4">
+          <div class="table-responsive">
+            <table class="custom-table border rounded">
+              <thead>
+                <tr>
+                  <th>Tutor Name</th>
+                  <th>Subject</th>
+                  <th>Date & Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sessionHistoryTableBody">
+                <!-- Session row -->
+                <tr>
+                  <td>Dr. Sarah Jenkins</td>
+                  <td>Linear Algebra review</td>
+                  <td>2026-08-10 (11:30 AM)</td>
+                  <td><span class="badge bg-success-bg text-success">Completed</span></td>
+                </tr>
+                <tr>
+                  <td>Michael Chang</td>
+                  <td>Truss Static analysis</td>
+                  <td>2026-08-04 (02:00 PM)</td>
+                  <td><span class="badge bg-success-bg text-success">Completed</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: Study Notes -->
+      <section id="study-notes" class="dashboard-panel" style="display:none;">
+        <h2 class="h4 mb-4">Access shared study notes</h2>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="custom-card p-4 d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge bg-primary text-white mb-2">Mathematics</span>
+                <h5 class="h6 mb-2">Matrix Orthogonality Proofs</h5>
+                <p class="small text-muted mb-3">Detailed projections derivation sheets with eigenvectors solutions.</p>
+              </div>
+              <a href="course-details.html" class="btn btn-secondary-custom btn-sm align-self-start">Download PDF</a>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="custom-card p-4 d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge bg-primary text-white mb-2">Engineering</span>
+                <h5 class="h6 mb-2">Truss Static Load Calculations</h5>
+                <p class="small text-muted mb-3">Stress Analysis bending moments formulas sheet.</p>
+              </div>
+              <a href="course-details.html" class="btn btn-secondary-custom btn-sm align-self-start">Download PDF</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Footer removed -->
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  
+  <!-- Inline Tab & Search handlers -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Sidebar triggers
+      const links = document.querySelectorAll('.dashboard-sidebar-link');
+      const panels = document.querySelectorAll('.dashboard-panel');
+
+      const switchPanel = (panelId) => {
+        links.forEach(l => l.classList.remove('active'));
+        panels.forEach(p => p.style.display = 'none');
+
+        const activeLink = document.querySelector(`[data-panel="${panelId}"]`);
+        const activePanel = document.getElementById(panelId);
+
+        if (activeLink && activePanel) {
+          activeLink.classList.add('active');
+          activePanel.style.display = 'block';
+        }
+      };
+
+      links.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = link.getAttribute('data-panel');
+          if (target) {
+            switchPanel(target);
+          }
+        });
+      });
+    });
+
+    // Subject Filters
+    function filterTutorsBySubject(subject) {
+      const items = document.querySelectorAll('.tutor-card-item');
+      items.forEach(item => {
+        const itemSubject = item.getAttribute('data-subject');
+        if (subject === 'all' || itemSubject === subject) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Trigger Book Session panel
+    let hourlyRateStore = 60;
+    function triggerBookingModal(tutorName, rate) {
+      const tutorInput = document.getElementById('bookingTutorName');
+      if (tutorInput) {
+        tutorInput.value = tutorName;
+      }
+      hourlyRateStore = rate;
+      // Switch panel
+      const bookLink = document.querySelector('[data-panel="book-session"]');
+      if (bookLink) {
+        bookLink.click();
+      }
+    }
+
+    // Submit Booking
+    function submitDashboardBooking() {
+      const tutorName = document.getElementById('bookingTutorName').value;
+      const subjectName = document.getElementById('bookingSubject').value;
+      const dateStr = document.getElementById('bookingDate').value;
+      const timeStr = document.getElementById('bookingTimeSlot').value;
+
+      alert(`Video Session Scheduled!\nTutor: ${tutorName}\nSubject: ${subjectName.toUpperCase()}\nDate: ${dateStr}\nTime Slot: ${timeStr}`);
+      
+      // Add dynamically to session history table
+      const tbody = document.getElementById('sessionHistoryTableBody');
+      if (tbody) {
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+          <td>${tutorName}</td>
+          <td>${subjectName.toUpperCase()} review</td>
+          <td>${dateStr} (${timeStr})</td>
+          <td><span class="badge bg-primary-custom text-white" style="background-color: var(--primary);">Scheduled</span></td>
+        `;
+        tbody.insertBefore(newRow, tbody.firstChild);
+      }
+
+      // Reset form and switch back to session history panel
+      document.getElementById('dashboardBookingForm').reset();
+      const historyLink = document.querySelector('[data-panel="session-history"]');
+      if (historyLink) {
+        historyLink.click();
+      }
+    }
+  </script>
+</body>
+</html>
+
