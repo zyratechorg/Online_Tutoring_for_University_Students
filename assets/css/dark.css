@@ -127,3 +127,22 @@
   border-bottom: none !important;
 }
 
+/* Dark Mode Dropdown Menu Overrides */
+[data-theme="dark"] .dropdown-menu {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+[data-theme="dark"] .dropdown-item {
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .dropdown-item:focus {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .dropdown-divider {
+  border-color: var(--border) !important;
+}
+
+

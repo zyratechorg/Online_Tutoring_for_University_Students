@@ -110,8 +110,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const chatInput = document.getElementById('chatInputField');
   const chatSendBtn = document.getElementById('chatSendBtn');
   const chatGrid = document.getElementById('chatMessagesGrid');
+  const attachmentInput = document.getElementById('chatAttachmentInput');
+  const conversationLinks = document.querySelectorAll('#chatConversationsList .list-group-item');
 
   if (chatInput && chatGrid) {
+    let activeTutor = 'jenkins';
+    const conversations = {
+      jenkins: [
+        { text: "Hi Alex, please share the vectors file so I can review it before our class tomorrow.", isSent: false }
+      ],
+      vance: [
+        { text: "Hello Alex, I've uploaded the algorithm practice set for week 3.", isSent: false },
+        { text: "Excellent! Thank you professor, I will start reviewing it tonight.", isSent: true },
+        { text: "Great. Let me know if you run into issues with the asymptotic analysis.", isSent: false }
+      ]
+    };
+
     const appendMessage = (text, isSent) => {
       const bubble = document.createElement('div');
       bubble.className = `message-bubble ${isSent ? 'message-sent' : 'message-received'}`;
@@ -120,17 +134,148 @@ document.addEventListener('DOMContentLoaded', () => {
       chatGrid.scrollTop = chatGrid.scrollHeight;
     };
 
+    const loadConversation = (tutorKey) => {
+      chatGrid.innerHTML = '';
+      const messages = conversations[tutorKey] || [];
+      messages.forEach(msg => {
+        appendMessage(msg.text, msg.isSent);
+      });
+    };
+
+    // Initialize conversation
+    loadConversation(activeTutor);
+
+    // Swap conversations
+    conversationLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        conversationLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        
+        activeTutor = link.getAttribute('data-tutor');
+        loadConversation(activeTutor);
+      });
+    });
+
+    // Check URL parameters to auto-activate or dynamically add a tutor conversation
+    const urlParams = new URLSearchParams(window.location.search);
+    const tutorParam = urlParams.get('tutor');
+    const tutorNames = {
+      jenkins: "Dr. Sarah Jenkins",
+      chang: "Michael Chang",
+      emma: "Prof. Emma Watson",
+      alan: "Dr. Alan Turing",
+      jessica: "Jessica Miller",
+      vance: "Prof. Marcus Vance"
+    };
+
+    if (tutorParam && tutorNames[tutorParam]) {
+      if (!conversations[tutorParam]) {
+        // Create conversation data structure
+        conversations[tutorParam] = [
+          { text: `Hi Alex! Thanks for reaching out. Let me know how I can assist you with your studies.`, isSent: false }
+        ];
+
+        // Create and append the navigation element in the inbox list
+        const conversationsList = document.getElementById('chatConversationsList');
+        if (conversationsList) {
+          const itemLink = document.createElement('a');
+          itemLink.href = '#';
+          itemLink.className = 'list-group-item list-group-item-action border-0 px-2 py-3 rounded mt-2';
+          itemLink.setAttribute('data-tutor', tutorParam);
+          itemLink.innerHTML = `
+            <h6 class="mb-1 small fw-bold">${tutorNames[tutorParam]}</h6>
+            <p class="small text-muted mb-0 text-truncate">Hi Alex! Thanks for reaching out...</p>
+          `;
+
+          // Bind message click listener
+          itemLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            const allLinks = document.querySelectorAll('#chatConversationsList .list-group-item');
+            allLinks.forEach(l => l.classList.remove('active'));
+            itemLink.classList.add('active');
+
+            activeTutor = tutorParam;
+            loadConversation(activeTutor);
+          });
+
+          conversationsList.appendChild(itemLink);
+        }
+      }
+
+      // Auto-activate the requested conversation
+      activeTutor = tutorParam;
+      setTimeout(() => {
+        const targetLink = document.querySelector(`#chatConversationsList [data-tutor="${activeTutor}"]`);
+        if (targetLink) {
+          const allLinks = document.querySelectorAll('#chatConversationsList .list-group-item');
+          allLinks.forEach(l => l.classList.remove('active'));
+          targetLink.classList.add('active');
+        }
+        loadConversation(activeTutor);
+      }, 50);
+    }
+
     const handleSend = () => {
       const msgText = chatInput.value.trim();
       if (!msgText) return;
+      
+      // Save message to state
+      conversations[activeTutor].push({ text: msgText, isSent: true });
       appendMessage(msgText, true);
       chatInput.value = '';
 
+      // Update snippet in sidebar
+      const activeLinkDesc = document.querySelector(`#chatConversationsList [data-tutor="${activeTutor}"] p`);
+      if (activeLinkDesc) {
+        activeLinkDesc.textContent = msgText;
+      }
+
       // Auto reply mockup
       setTimeout(() => {
-        appendMessage("Hi there! I have received your request and the course materials. I look forward to working together in our next session.", false);
+        let replyText = "Hi there! I have received your message. I look forward to working together in our next session.";
+        if (activeTutor === 'jenkins') {
+          replyText = "Hi Alex! I will review your equations and prep materials before our session tomorrow. See you then!";
+        } else if (activeTutor === 'vance') {
+          replyText = "Thanks for the update, Alex. I will look over your calculations and get back to you shortly.";
+        }
+        
+        conversations[activeTutor].push({ text: replyText, isSent: false });
+        appendMessage(replyText, false);
+        
+        if (activeLinkDesc) {
+          activeLinkDesc.textContent = replyText;
+        }
       }, 1000);
     };
+
+    // Attach File Handling
+    if (attachmentInput) {
+      attachmentInput.addEventListener('change', () => {
+        const file = attachmentInput.files[0];
+        if (file) {
+          const text = `📎 Attached: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+          conversations[activeTutor].push({ text: text, isSent: true });
+          appendMessage(text, true);
+          attachmentInput.value = ''; // clear input
+          
+          const activeLinkDesc = document.querySelector(`#chatConversationsList [data-tutor="${activeTutor}"] p`);
+          if (activeLinkDesc) {
+            activeLinkDesc.textContent = text;
+          }
+
+          // Auto reply mockup for files
+          setTimeout(() => {
+            const replyText = "Received the file. I will check the contents and discuss it during our class.";
+            conversations[activeTutor].push({ text: replyText, isSent: false });
+            appendMessage(replyText, false);
+            if (activeLinkDesc) {
+              activeLinkDesc.textContent = replyText;
+            }
+          }, 1000);
+        }
+      });
+    }
 
     if (chatSendBtn) {
       chatSendBtn.addEventListener('click', handleSend);

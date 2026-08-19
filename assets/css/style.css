@@ -496,6 +496,21 @@ a:hover {
   opacity: 0.4;
 }
 
+/* Small Calendar Grid Adaptation */
+.calendar-sm {
+  max-width: 260px;
+  margin: 0 auto;
+  gap: 0.25rem !important;
+}
+.calendar-sm > div {
+  font-size: 0.75rem !important;
+  padding: 0.15rem 0 !important;
+}
+.calendar-sm .calendar-day {
+  border-radius: 4px !important;
+}
+
+
 .time-slot {
   display: block;
   text-align: center;
@@ -550,6 +565,53 @@ a:hover {
   padding: 2.5rem;
   background-color: var(--background);
 }
+
+/* Dashboard Hero Banner */
+.dashboard-hero {
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+[data-theme="dark"] .dashboard-hero {
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.2) 0%, rgba(30, 58, 138, 0.3) 100%) !important;
+  border-color: var(--border) !important;
+}
+
+/* Desktop Dashboard Header Brand Alignment */
+@media (min-width: 1025px) {
+  .dashboard-navbar {
+    padding: 0 !important;
+  }
+  .dashboard-navbar .container {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 1.5rem !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 72px !important;
+  }
+  .dashboard-navbar .brand-logo {
+    width: 260px !important;
+    padding-left: 1rem !important;
+    margin-right: 0 !important;
+    border-right: 1px solid var(--border) !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  [dir="rtl"] .dashboard-navbar .brand-logo {
+    border-right: none !important;
+    border-left: 1px solid var(--border) !important;
+    padding-left: 0 !important;
+    padding-right: 1rem !important;
+  }
+  [dir="rtl"] .dashboard-navbar .container {
+    padding-right: 0 !important;
+    padding-left: 1.5rem !important;
+  }
+}
+
 
 .dashboard-widget {
   background-color: var(--surface);
@@ -991,7 +1053,11 @@ a:hover {
   left: 2rem;
 }
 
-/* RTL adjustment for FAQ accordion button icon */
+/* RTL adjustment for FAQ accordion button and icon */
+[dir="rtl"] .accordion-button {
+  text-align: right !important;
+  flex-direction: row-reverse !important;
+}
 [dir="rtl"] .accordion-button::after {
   margin-left: 0 !important;
   margin-right: auto !important;
@@ -1074,6 +1140,14 @@ a:hover {
   .navbar-custom .theme-toggle-btn,
   .navbar-custom .rtl-toggle-btn {
     display: none !important;
+  }
+}
+
+/* Show Theme and RTL toggles in dashboard header for tablet view (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .dashboard-navbar .theme-toggle-btn,
+  .dashboard-navbar .rtl-toggle-btn {
+    display: inline-flex !important;
   }
 }
 
