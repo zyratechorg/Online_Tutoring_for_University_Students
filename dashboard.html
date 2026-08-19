@@ -14,9 +14,7 @@
   
   <script src="assets/js/theme-toggle.js"></script>
 </head>
-<body>
-
-  <!-- Top Navbar -->
+<body>  <!-- Top Navbar -->
   <nav class="navbar navbar-expand-lg navbar-custom" id="mainNavbar">
     <div class="container d-flex justify-content-between align-items-center">
       <a class="brand-logo" href="index.html">
@@ -24,11 +22,33 @@
         Academia<span>Tutor</span>
       </a>
       
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-3">
         <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
         </button>
         <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
+        
+        <!-- Admin Profile Dropdown -->
+        <div class="dropdown">
+          <button class="btn p-0 border-0 dropdown-toggle no-arrow d-flex align-items-center gap-2" type="button" id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background: none;">
+            <div class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; border-radius: 50%;">
+              AD
+            </div>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end mt-2 shadow-sm" aria-labelledby="adminDropdown">
+            <li>
+              <div class="dropdown-header text-dark fw-bold py-2" style="font-size: 0.85rem;">
+                Alex Johnson <br>
+                <span class="small text-muted fw-normal">admin@academiatutor.com</span>
+              </div>
+            </li>
+            <li><hr class="dropdown-divider my-1"></li>
+            <li><a class="dropdown-item py-2 small" href="student-dashboard.html">Student Portal</a></li>
+            <li><a class="dropdown-item py-2 small" href="tutor-dashboard.html">Tutor Portal</a></li>
+            <li><hr class="dropdown-divider my-1"></li>
+            <li><a class="dropdown-item py-2 small text-danger fw-semibold" href="index.html">Logout</a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </nav>
@@ -310,6 +330,8 @@
       }
     }
   </script>
+  <!-- Bootstrap Bundle JS (includes Popper) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" defer></script>
 </body>
 </html>
 

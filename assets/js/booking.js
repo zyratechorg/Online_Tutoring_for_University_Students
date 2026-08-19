@@ -21,8 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const progressBar = document.getElementById('bookingProgressBar');
   const prevBtn = document.getElementById('bookingPrevBtn');
   const nextBtn = document.getElementById('bookingNextBtn');
-  
-  if (!stepsElements.length) return;
 
   // Initialize Tutor Details if loaded on a specific tutor profile
   const tutorProfileName = document.getElementById('tutorProfileName')?.textContent;
@@ -114,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const validateStep = () => {
+    if (!stepsElements.length) return false;
     let isValid = false;
     
     switch (state.step) {
@@ -151,6 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const updateWizard = () => {
+    if (!stepsElements.length) return;
     // Show/Hide steps panels
     stepsElements.forEach(panel => {
       const panelStep = parseInt(panel.getAttribute('data-step') || '0');
@@ -220,27 +220,29 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Navigations click
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      if (state.step > 1) {
-        state.step--;
-        updateWizard();
-      }
-    });
-  }
+  if (stepsElements.length > 0) {
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (state.step > 1) {
+          state.step--;
+          updateWizard();
+        }
+      });
+    }
 
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      if (state.step < stepsElements.length) {
-        state.step++;
-        updateWizard();
-      } else {
-        // Confirmation redirection
-        window.location.href = 'student-dashboard.html?booked=true';
-      }
-    });
-  }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (state.step < stepsElements.length) {
+          state.step++;
+          updateWizard();
+        } else {
+          // Confirmation redirection
+          window.location.href = 'student-dashboard.html?booked=true';
+        }
+      });
+    }
 
-  // Set initial trigger state
-  updateWizard();
+    // Set initial trigger state
+    updateWizard();
+  }
 });

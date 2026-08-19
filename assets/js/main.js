@@ -52,11 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const togglesContainer = mobileNav.querySelector('.border-bottom .d-flex.gap-2.align-items-center');
     const signInContainer = mobileNav.querySelector('.mt-4.d-grid');
     if (togglesContainer && signInContainer) {
-      const prefRow = document.createElement('div');
-      prefRow.className = 'd-flex justify-content-between align-items-center mb-3 pt-3 border-top';
-      prefRow.innerHTML = '<span class="small text-secondary fw-semibold">Preferences</span>';
-      prefRow.appendChild(togglesContainer);
-      signInContainer.parentNode.insertBefore(prefRow, signInContainer);
+      togglesContainer.className = 'd-flex justify-content-center gap-3 mb-3';
+      signInContainer.parentNode.insertBefore(togglesContainer, signInContainer);
     }
 
     // 1. Dynamically inject and append drawer backdrop to body
@@ -245,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (sidebar && brandLogo && navContainer) {
     // 1. Create and inject sidebar menu hamburger toggler button next to brand logo
     const sidebarToggle = document.createElement('button');
-    sidebarToggle.className = 'btn p-1 text-primary border-0 d-lg-none me-2';
+    sidebarToggle.className = 'btn p-1 text-primary border-0 sidebar-toggle-btn me-2';
     sidebarToggle.id = 'sidebarMenuToggle';
     sidebarToggle.setAttribute('aria-label', 'Toggle Dashboard Sidebar');
     sidebarToggle.style.cssText = 'background: none; display: flex; align-items: center; justify-content: center;';
@@ -271,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // 3. Create Close button ("X") in the sidebar top
     const sidebarHeader = document.createElement('div');
-    sidebarHeader.className = 'd-flex justify-content-between align-items-center mb-4 d-lg-none border-bottom pb-3';
+    sidebarHeader.className = 'justify-content-between align-items-center mb-4 sidebar-header-custom border-bottom pb-3';
     sidebarHeader.innerHTML = `
       <span class="fw-bold small text-secondary">Dashboard Menu</span>
       <button class="btn p-1 text-secondary border-0" id="sidebarMenuClose" style="background: none; display: flex; align-items: center; justify-content: center;">
@@ -301,10 +298,39 @@ document.addEventListener('DOMContentLoaded', () => {
     if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
     sidebarBackdrop.addEventListener('click', closeSidebar);
     
-    // Close sidebar drawer when clicking sidebar links
-    const sidebarLinks = sidebar.querySelectorAll('.dashboard-sidebar-link');
+    // Close sidebar drawer when clicking sidebar links (dashboard and tutor dashboards)
+    const sidebarLinks = sidebar.querySelectorAll('.dashboard-sidebar-link, .tutor-sidebar-link');
     sidebarLinks.forEach(link => {
       link.addEventListener('click', closeSidebar);
     });
   }
+
+  // Create back to top button dynamically
+  const backToTopBtn = document.createElement('button');
+  backToTopBtn.id = 'backToTop';
+  backToTopBtn.className = 'back-to-top-btn';
+  backToTopBtn.setAttribute('aria-label', 'Back to top');
+  backToTopBtn.innerHTML = `
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  `;
+  document.body.appendChild(backToTopBtn);
+
+  // Show/hide on scroll
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.classList.add('show');
+    } else {
+      backToTopBtn.classList.remove('show');
+    }
+  });
+
+  // Scroll to top on click
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
 });

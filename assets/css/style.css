@@ -387,6 +387,8 @@ a:hover {
   width: 18px;
   height: 18px;
   font-size: 10px;
+  margin-inline-start: 0.35rem;
+  vertical-align: middle;
 }
 .badge-subject {
   background-color: rgba(29, 78, 216, 0.08);
@@ -715,6 +717,33 @@ a:hover {
 [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6, [dir="rtl"] p, [dir="rtl"] span, [dir="rtl"] a, [dir="rtl"] div, [dir="rtl"] input, [dir="rtl"] label, [dir="rtl"] select, [dir="rtl"] textarea {
   text-align: right;
 }
+[dir="rtl"] .text-end {
+  text-align: left !important;
+}
+[dir="rtl"] .text-start {
+  text-align: right !important;
+}
+@media (min-width: 768px) {
+  [dir="rtl"] .text-md-end {
+    text-align: left !important;
+  }
+  [dir="rtl"] .text-md-start {
+    text-align: right !important;
+  }
+}
+@media (min-width: 992px) {
+  [dir="rtl"] .text-lg-end {
+    text-align: left !important;
+  }
+  [dir="rtl"] .text-lg-start {
+    text-align: right !important;
+  }
+}
+[dir="rtl"] .form-select {
+  background-position: left 0.75rem center !important;
+  padding-left: 2.25rem !important;
+  padding-right: 0.75rem !important;
+}
 [dir="rtl"] .dropdown-menu-custom {
   left: auto !important;
   right: 0 !important;
@@ -911,3 +940,146 @@ a:hover {
     max-width: 50% !important;
   }
 }
+
+/* Back to Top Button */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: var(--transition);
+  z-index: 1050;
+}
+
+.back-to-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  background-color: var(--primary-hover);
+  color: #ffffff;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.4);
+}
+
+.back-to-top-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.back-to-top-btn:hover svg {
+  transform: translateY(-2px);
+}
+
+/* RTL adjustment for back-to-top button */
+[dir="rtl"] .back-to-top-btn {
+  right: auto;
+  left: 2rem;
+}
+
+/* RTL adjustment for FAQ accordion button icon */
+[dir="rtl"] .accordion-button::after {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* Ensure English text and numbers render in correct LTR direction in RTL layout */
+[dir="rtl"] #resultsCount {
+  direction: ltr;
+  text-align: right;
+}
+[dir="rtl"] .rating-badge,
+[dir="rtl"] .tutor-card .fw-bold.text-primary,
+[dir="rtl"] .tutor-details .fw-bold.text-primary {
+  direction: ltr;
+}
+
+/* Force correct centering inside text-center containers in RTL mode */
+[dir="rtl"] .text-center,
+[dir="rtl"] .text-center * {
+  text-align: center !important;
+}
+
+/* Prevent bidirectional scrambled character/word order in English headings in RTL */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  direction: ltr;
+}
+
+/* Custom Profile Dropdown styling */
+.no-arrow::after {
+  display: none !important;
+}
+[dir="rtl"] .dropdown-menu-end {
+  right: auto !important;
+  left: 0 !important;
+}
+
+/* Force form labels to align to the right in RTL mode */
+[dir="rtl"] .form-label {
+  text-align: right !important;
+  display: block;
+}
+
+/* Authentication Page Top Right Toggles Responsive alignment */
+@media (max-width: 576px) {
+  .auth-utility-container {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    justify-content: flex-end;
+    padding: 1rem 1.5rem 0 1.5rem !important;
+    margin-bottom: -1.5rem;
+    z-index: 10;
+  }
+}
+
+/* Sidebar toggle button and header visibility based on 1024px breakpoint */
+.sidebar-toggle-btn {
+  display: none !important;
+}
+.sidebar-header-custom {
+  display: none !important;
+}
+@media (max-width: 1024px) {
+  .sidebar-toggle-btn {
+    display: inline-flex !important;
+  }
+  .sidebar-header-custom {
+    display: flex !important;
+  }
+}
+
+/* Hide Theme and RTL toggles in header on mobile/tablet view (1024px and below) */
+@media (max-width: 1024px) {
+  .navbar-custom .theme-toggle-btn,
+  .navbar-custom .rtl-toggle-btn {
+    display: none !important;
+  }
+}
+
+
+
+
+
+
+
