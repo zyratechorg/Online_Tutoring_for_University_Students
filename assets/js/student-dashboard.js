@@ -25,9 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   sidebarLinks.forEach(link => {
     link.addEventListener('click', (e) => {
-      e.preventDefault();
       const panelId = link.getAttribute('data-panel');
       if (panelId) {
+        e.preventDefault();
         switchTab(panelId);
         
         // Update URL hash/query parameter without page reload

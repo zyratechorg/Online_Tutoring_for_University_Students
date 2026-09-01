@@ -127,14 +127,45 @@
     </div>
   </section>
 
+  <!-- Blog Filter & Search Section -->
+  <section class="py-4 bg-surface border-bottom sticky-top-filter">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3">
+        <!-- Category Filter Pills -->
+        <div class="d-flex align-items-center gap-2 overflow-auto w-100 pb-1 pb-lg-0" id="blogCategoryFilters">
+          <button class="blog-filter-btn active" data-filter="all">All Articles <span class="badge bg-white text-primary rounded-pill ms-1" id="totalBlogCount">6</span></button>
+          <button class="blog-filter-btn" data-filter="study">Study Strategies</button>
+          <button class="blog-filter-btn" data-filter="cs">Computer Science</button>
+          <button class="blog-filter-btn" data-filter="math">Mathematics</button>
+          <button class="blog-filter-btn" data-filter="engineering">Engineering</button>
+          <button class="blog-filter-btn" data-filter="career">Career & Commerce</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="blog-search-container flex-shrink-0">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="form-control blog-search-input" id="blogSearchInput" placeholder="Search guides, exams, tips..." aria-label="Search articles">
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Blog Listing -->
   <section class="py-5 bg-background">
     <div class="container">
-      <div class="row g-4">
+      <!-- Article Count Indicator -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <p class="text-secondary small mb-0" id="blogResultsSummary">Showing <strong>6</strong> academic guides & articles</p>
+        <span class="badge bg-primary text-white px-2 py-1 rounded small">Peer-Reviewed Content</span>
+      </div>
+
+      <div class="row g-4" id="blogPostsGrid">
         <!-- Blog post 1 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 blog-card-col" data-category="study math" data-keywords="calculus exams convergence integrals midterm mathematics limits">
           <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
-            <img class="img-fluid" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=400&h=220" alt="Students studying in library" style="object-fit: cover; height: 200px;">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=600&h=350" alt="Students studying in library" style="object-fit: cover; object-position: center top; height: 200px;">
             <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
               <div>
                 <span class="text-primary small fw-bold mb-2 d-inline-block">Study Strategies</span>
@@ -147,9 +178,9 @@
         </div>
 
         <!-- Blog post 2 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 blog-card-col" data-category="study cs" data-keywords="virtual coding bootcamps terminal database schemas variables online programming">
           <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
-            <img class="img-fluid" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400&h=220" alt="Online lesson screen" style="object-fit: cover; height: 200px;">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=600&h=350" alt="Student learning to code at online bootcamp" style="object-fit: cover; object-position: center top; height: 200px;">
             <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
               <div>
                 <span class="text-primary small fw-bold mb-2 d-inline-block">Online Learning</span>
@@ -162,9 +193,9 @@
         </div>
 
         <!-- Blog post 3 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 blog-card-col" data-category="career" data-keywords="commerce audit accounting corporate regulations finance career transition">
           <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
-            <img class="img-fluid" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400&h=220" alt="Students in study room" style="object-fit: cover; height: 200px;">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&crop=faces,top&q=80&w=600&h=350" alt="Young professional preparing for corporate audit career" style="object-fit: cover; object-position: center top; height: 200px;">
             <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
               <div>
                 <span class="text-primary small fw-bold mb-2 d-inline-block">Career Guidance</span>
@@ -177,9 +208,9 @@
         </div>
 
         <!-- Blog post 4 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 blog-card-col" data-category="math" data-keywords="discrete mathematics proofs induction pigeonhole graph theory logic math">
           <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
-            <img class="img-fluid" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=400&h=220" alt="Discrete Math calculations" style="object-fit: cover; height: 200px;">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=600&h=350" alt="Discrete Math calculations" style="object-fit: cover; height: 200px;">
             <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
               <div>
                 <span class="text-primary small fw-bold mb-2 d-inline-block">Mathematics</span>
@@ -192,9 +223,9 @@
         </div>
 
         <!-- Blog post 5 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 blog-card-col" data-category="cs" data-keywords="git github practices computer science merge rebase branching conflicts undergrad">
           <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
-            <img class="img-fluid" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=400&h=220" alt="Coding on screen" style="object-fit: cover; height: 200px;">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600&h=350" alt="Coding on screen" style="object-fit: cover; height: 200px;">
             <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
               <div>
                 <span class="text-primary small fw-bold mb-2 d-inline-block">Computer Science</span>
@@ -207,9 +238,9 @@
         </div>
 
         <!-- Blog post 6 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 blog-card-col" data-category="engineering" data-keywords="engineering lab reports checklist uncertainty calculations ieee format">
           <div class="custom-card p-0 overflow-hidden d-flex flex-column h-100">
-            <img class="img-fluid" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=400&h=220" alt="Engineering laboratory equipment" style="object-fit: cover; height: 200px;">
+            <img class="img-fluid" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=600&h=350" alt="Engineering laboratory equipment" style="object-fit: cover; height: 200px;">
             <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
               <div>
                 <span class="text-primary small fw-bold mb-2 d-inline-block">Engineering</span>
@@ -221,9 +252,262 @@
           </div>
         </div>
 
+        <!-- Empty search state -->
+        <div class="col-12 d-none text-center py-5" id="noBlogResults">
+          <div class="p-5 custom-card max-w-500 mx-auto">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-muted mb-3 mx-auto"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            <h4 class="h5 text-dark mb-2">No matching guides found</h4>
+            <p class="text-secondary small mb-3">Try searching for other terms like "calculus", "git", "proofs", or "lab".</p>
+            <button class="btn btn-secondary-custom btn-sm" id="resetBlogFilterBtn">Reset All Filters</button>
+          </div>
+        </div>
       </div>
     </div>
-  </section>  <!-- Footer Section -->
+  </section>
+
+  <!-- Academic Resource Hub & Weekly Digest Section -->
+  <section class="py-6 bg-surface border-top border-bottom" id="resourceHubSection">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge bg-primary text-white px-3 py-2 rounded-pill mb-2 fw-bold">Student Toolkits & Downloads</span>
+        <h2 class="h2 text-dark mb-2">Curated Study Toolkits & Weekly Exam Digest</h2>
+        <p class="text-secondary max-w-650 mx-auto">High-yield formula sheets, lab checklists, and weekly study roadmaps prepared by accredited university mentors.</p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <!-- Left: Downloadable Study Cheat Sheets & Toolkits -->
+        <div class="col-lg-7 d-flex flex-column gap-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <h3 class="h5 text-dark fw-bold mb-0">Featured Study Kits & Blueprints</h3>
+            <span class="badge bg-success text-white small px-2 py-1 rounded-pill">100% Free Downloads</span>
+          </div>
+
+          <!-- Toolkit 1 -->
+          <div class="resource-toolkit-card">
+            <div class="d-flex align-items-start gap-3">
+              <div class="resource-icon-box bg-primary text-white">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                  <h4 class="h6 text-dark fw-bold mb-0">Calculus I & II Convergence Flowchart & Midterm Cram Sheet</h4>
+                  <span class="badge bg-light text-secondary border small">PDF • 2.4 MB</span>
+                </div>
+                <p class="small text-secondary mb-2">Visual decision tree for Series tests (Ratio, Root, Alternating), Maclaurin expansions, and common integration tricks.</p>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-1 border-top">
+                  <div class="small text-muted d-flex align-items-center gap-2">
+                    <span class="text-warning">★ 4.9</span>
+                    <span>•</span>
+                    <span id="dl-count-1">3,420 downloads</span>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-secondary-custom py-1 px-2" onclick="openToolkitPreview('calc')">Quick Preview</button>
+                    <button class="btn btn-sm btn-primary-custom py-1 px-3" onclick="triggerDownload('Calculus I & II Convergence Flowchart.pdf', 'dl-count-1')">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                      Download Free
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toolkit 2 -->
+          <div class="resource-toolkit-card">
+            <div class="d-flex align-items-start gap-3">
+              <div class="resource-icon-box text-white" style="background-color: var(--secondary) !important;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                  <h4 class="h6 text-dark fw-bold mb-0">CS Terminal Mastery & Git Conflict Resolution Blueprint</h4>
+                  <span class="badge bg-light text-secondary border small">Notion & PDF • 1.8 MB</span>
+                </div>
+                <p class="small text-secondary mb-2">Step-by-step commands for interactive git rebasing, detached HEAD recovery, SSH configuration, and Makefile patterns.</p>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-1 border-top">
+                  <div class="small text-muted d-flex align-items-center gap-2">
+                    <span class="text-warning">★ 5.0</span>
+                    <span>•</span>
+                    <span id="dl-count-2">4,890 downloads</span>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-secondary-custom py-1 px-2" onclick="openToolkitPreview('git')">Quick Preview</button>
+                    <button class="btn btn-sm btn-primary-custom py-1 px-3" onclick="triggerDownload('CS Terminal & Git Resolution Blueprint.pdf', 'dl-count-2')">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                      Download Free
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toolkit 3 -->
+          <div class="resource-toolkit-card">
+            <div class="d-flex align-items-start gap-3">
+              <div class="resource-icon-box bg-dark text-white">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                  <h4 class="h6 text-dark fw-bold mb-0">Engineering Lab Report & Uncertainty Analysis Template</h4>
+                  <span class="badge bg-light text-secondary border small">Word & LaTeX • 1.2 MB</span>
+                </div>
+                <p class="small text-secondary mb-2">Pre-formatted IEEE rubric with auto-calculating propagation formulas, regression graphs, and discussion section checklist.</p>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-1 border-top">
+                  <div class="small text-muted d-flex align-items-center gap-2">
+                    <span class="text-warning">★ 4.8</span>
+                    <span>•</span>
+                    <span id="dl-count-3">2,180 downloads</span>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-secondary-custom py-1 px-2" onclick="openToolkitPreview('lab')">Quick Preview</button>
+                    <button class="btn btn-sm btn-primary-custom py-1 px-3" onclick="triggerDownload('Engineering Lab Report Template.docx', 'dl-count-3')">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                      Download Free
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Weekly Study Digest & Mentor Q&A Card -->
+        <div class="col-lg-5">
+          <div class="digest-box h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-inline-flex align-items-center gap-2 text-primary small fw-bold mb-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                Weekly Academic Digest
+              </div>
+              <h3 class="h4 text-dark fw-bold mb-2">Get Midterm Strategies in Your Inbox</h3>
+              <p class="small text-secondary mb-4">Every Sunday morning, our senior university tutors send 1 high-yield study breakdown, past exam proofs, and office hour summaries.</p>
+
+              <!-- Interest Tags Selection -->
+              <label class="form-label text-dark small fw-bold mb-2">Select Your Focus Areas:</label>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <div>
+                  <input type="checkbox" class="digest-tag-check" id="tag-stem" checked>
+                  <label for="tag-stem" class="digest-tag-label">📐 STEM & Math</label>
+                </div>
+                <div>
+                  <input type="checkbox" class="digest-tag-check" id="tag-cs" checked>
+                  <label for="tag-cs" class="digest-tag-label">💻 CS & Coding</label>
+                </div>
+                <div>
+                  <input type="checkbox" class="digest-tag-check" id="tag-commerce">
+                  <label for="tag-commerce" class="digest-tag-label">📊 Commerce & Audit</label>
+                </div>
+                <div>
+                  <input type="checkbox" class="digest-tag-check" id="tag-exams">
+                  <label for="tag-exams" class="digest-tag-label">🎯 Exam Prep Tactics</label>
+                </div>
+              </div>
+
+              <!-- Subscribe Form -->
+              <form id="blogDigestForm" onsubmit="handleDigestSubmit(event)">
+                <div class="mb-3">
+                  <input type="email" class="form-control" id="digestEmail" placeholder="Enter student email (e.g. alex@university.edu)" required>
+                </div>
+                <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-semibold" id="digestSubmitBtn">
+                  Subscribe for Free →
+                </button>
+              </form>
+
+              <!-- Success Alert Container (shown on submit) -->
+              <div id="digestSuccessState" class="d-none mt-3 p-3 rounded bg-success-bg border border-success text-success small">
+                <div class="d-flex align-items-center gap-2 fw-bold mb-1">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  Subscription Confirmed!
+                </div>
+                We've sent the Welcome Study Kit & Convergence Flowchart to your inbox.
+              </div>
+            </div>
+
+            <!-- Social proof & Topic request prompt -->
+            <div class="mt-4 pt-3 border-top">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 small">
+                <span class="text-muted">⭐ 14,200+ students subscribed</span>
+                <button class="btn btn-link p-0 text-primary small fw-semibold text-decoration-none" onclick="openTopicRequestModal()">Request a Topic →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Preview Modal -->
+  <div class="modal fade" id="toolkitPreviewModal" tabindex="-1" aria-labelledby="toolkitPreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="background-color: var(--surface); color: var(--text-primary);">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title h6 fw-bold" id="toolkitPreviewModalLabel">Toolkit Quick Preview</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeToolkitPreview()"></button>
+        </div>
+        <div class="modal-body p-4" id="toolkitPreviewContent">
+          <!-- Dynamic Content Injected via JS -->
+        </div>
+        <div class="modal-footer border-top d-flex justify-content-between">
+          <button type="button" class="btn btn-secondary-custom btn-sm" data-bs-dismiss="modal" onclick="closeToolkitPreview()">Close</button>
+          <button type="button" class="btn btn-primary-custom btn-sm" id="modalDownloadBtn">Download Full Toolkit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request a Topic Modal -->
+  <div class="modal fade" id="topicRequestModal" tabindex="-1" aria-labelledby="topicRequestModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="background-color: var(--surface); color: var(--text-primary);">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title h6 fw-bold" id="topicRequestModalLabel">Request an Academic Topic</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeTopicRequestModal()"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="small text-secondary mb-3">Our university tutors publish weekly articles based directly on student midterm topics and challenging exam concepts.</p>
+          <form id="topicRequestForm" onsubmit="handleTopicSubmit(event)">
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-dark">Subject / Discipline</label>
+              <select class="form-select small" id="topicSubject" required>
+                <option value="Mathematics">Mathematics & Calculus</option>
+                <option value="Computer Science">Computer Science & Algorithms</option>
+                <option value="Engineering">Engineering & Physics</option>
+                <option value="Commerce">Commerce, Accounting & Audit</option>
+                <option value="Other">Other Academic Field</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-dark">Topic or Question</label>
+              <input type="text" class="form-control" id="topicTitle" placeholder="e.g. How to do dynamic programming recurrence relations" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-dark">Additional Details (Optional)</label>
+              <textarea class="form-control" id="topicDetails" rows="3" placeholder="Mention your university course code, upcoming exam deadline, or specific challenges..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100">Submit Topic Request</button>
+          </form>
+          <div id="topicSuccessState" class="d-none mt-3 p-3 rounded bg-success-bg border border-success text-success small">
+            🎉 Thank you! Your topic has been queued for our upcoming tutor editorial review.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="blogToast" class="blog-toast">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" class="flex-shrink-0">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <div class="small">
+      <strong class="d-block text-dark" id="toastTitle">Download Started!</strong>
+      <span class="text-secondary" id="toastMessage">Calculus I & II Convergence Flowchart.pdf</span>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
   <footer class="footer-custom">
     <div class="container">
       <div class="row g-4 mb-5">
@@ -306,9 +590,277 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/animations.js" defer></script>
+  
+  <!-- Blog Page Interactive Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('blogSearchInput');
+      const filterBtns = document.querySelectorAll('.blog-filter-btn');
+      const blogCards = document.querySelectorAll('.blog-card-col');
+      const noResults = document.getElementById('noBlogResults');
+      const resultsSummary = document.getElementById('blogResultsSummary');
+      const resetBtn = document.getElementById('resetBlogFilterBtn');
+
+      let currentFilter = 'all';
+      let currentQuery = '';
+
+      function filterArticles() {
+        let visibleCount = 0;
+
+        blogCards.forEach(card => {
+          const category = card.getAttribute('data-category') || '';
+          const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+          const title = (card.querySelector('h3') ? card.querySelector('h3').textContent : '').toLowerCase();
+          const desc = (card.querySelector('p') ? card.querySelector('p').textContent : '').toLowerCase();
+          
+          const matchesCategory = (currentFilter === 'all') || category.includes(currentFilter);
+          const matchesSearch = !currentQuery || 
+                                title.includes(currentQuery) || 
+                                desc.includes(currentQuery) || 
+                                keywords.includes(currentQuery);
+
+          if (matchesCategory && matchesSearch) {
+            card.classList.remove('d-none');
+            visibleCount++;
+          } else {
+            card.classList.add('d-none');
+          }
+        });
+
+        if (visibleCount === 0) {
+          noResults.classList.remove('d-none');
+        } else {
+          noResults.classList.add('d-none');
+        }
+
+        if (resultsSummary) {
+          resultsSummary.innerHTML = `Showing <strong>${visibleCount}</strong> of <strong>${blogCards.length}</strong> academic guides`;
+        }
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-filter') || 'all';
+          filterArticles();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          currentQuery = e.target.value.trim().toLowerCase();
+          filterArticles();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (searchInput) searchInput.value = '';
+          currentQuery = '';
+          currentFilter = 'all';
+          filterBtns.forEach(b => {
+            if (b.getAttribute('data-filter') === 'all') b.classList.add('active');
+            else b.classList.remove('active');
+          });
+          filterArticles();
+        });
+      }
+    });
+
+    // Toast utility
+    function showToast(title, message) {
+      const toast = document.getElementById('blogToast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastMessage = document.getElementById('toastMessage');
+      if (toast && toastTitle && toastMessage) {
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 4000);
+      }
+    }
+
+    // Simulated download handler
+    function triggerDownload(filename, countId) {
+      const countEl = document.getElementById(countId);
+      if (countEl) {
+        const currentVal = parseInt(countEl.textContent.replace(/\D/g, '')) || 3000;
+        countEl.textContent = (currentVal + 1).toLocaleString() + ' downloads';
+      }
+      showToast('Download Started!', `${filename} is downloading...`);
+    }
+
+    // Toolkit previews
+    const toolkitsData = {
+      calc: {
+        title: 'Calculus I & II Convergence Flowchart',
+        subtitle: 'Format: High-Res PDF (2.4 MB)',
+        filename: 'Calculus I & II Convergence Flowchart.pdf',
+        countId: 'dl-count-1',
+        content: `
+          <div class="mb-3">
+            <span class="badge bg-primary text-white mb-2">High-Yield Exam Aid</span>
+            <p class="small text-secondary">A visual 1-page decision map to identify which series test to use within 10 seconds of reading an exam problem.</p>
+            <h6 class="fw-bold text-dark mb-2">Included in this Guide:</h6>
+            <ul class="small text-secondary ps-3 mb-3">
+              <li>Flowchart: Divergence Test → Geometric Series → P-Series → Ratio/Root → Comparison Test</li>
+              <li>Maclaurin Series table with radius of convergence intervals</li>
+              <li>Polar & Parametric arc length & area under curve integrals</li>
+            </ul>
+          </div>
+        `
+      },
+      git: {
+        title: 'CS Terminal Mastery & Git Blueprint',
+        subtitle: 'Format: Notion Template & PDF (1.8 MB)',
+        filename: 'CS Terminal & Git Resolution Blueprint.pdf',
+        countId: 'dl-count-2',
+        content: `
+          <div class="mb-3">
+            <span class="badge bg-secondary text-white mb-2">CS Lab Essential</span>
+            <p class="small text-secondary">A master cheat-sheet designed specifically for undergraduate computer science and software engineering courses.</p>
+            <h6 class="fw-bold text-dark mb-2">Included in this Blueprint:</h6>
+            <ul class="small text-secondary ps-3 mb-3">
+              <li>Git rebase workflow & recovering from detached HEAD states</li>
+              <li>GDB debugging breakpoints, memory inspection & valgrind flags</li>
+              <li>Linux command line shortcuts and Makefile dependency structures</li>
+            </ul>
+          </div>
+        `
+      },
+      lab: {
+        title: 'Engineering Lab Report Template',
+        subtitle: 'Format: Word & LaTeX (1.2 MB)',
+        filename: 'Engineering Lab Report Template.docx',
+        countId: 'dl-count-3',
+        content: `
+          <div class="mb-3">
+            <span class="badge bg-dark text-white mb-2">Accredited Rubric</span>
+            <p class="small text-secondary">Standard IEEE-formatted document framework to write A-grade lab reports with correct mathematical equations.</p>
+            <h6 class="fw-bold text-dark mb-2">Included in this Template:</h6>
+            <ul class="small text-secondary ps-3 mb-3">
+              <li>Pre-built equations for standard error & propagated uncertainty</li>
+              <li>Sample schematic figures, table styles & reference citations</li>
+              <li>Executive summary & discussion section writing prompt checklist</li>
+            </ul>
+          </div>
+        `
+      }
+    };
+
+    let activeToolkitKey = 'calc';
+
+    function openToolkitPreview(key) {
+      const data = toolkitsData[key];
+      if (!data) return;
+      activeToolkitKey = key;
+      const modalLabel = document.getElementById('toolkitPreviewModalLabel');
+      const modalBody = document.getElementById('toolkitPreviewContent');
+      const downloadBtn = document.getElementById('modalDownloadBtn');
+      
+      if (modalLabel) modalLabel.textContent = data.title;
+      if (modalBody) modalBody.innerHTML = data.content;
+      if (downloadBtn) {
+        downloadBtn.onclick = function() {
+          triggerDownload(data.filename, data.countId);
+          closeToolkitPreview();
+        };
+      }
+
+      const modalEl = document.getElementById('toolkitPreviewModal');
+      if (modalEl) {
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+          const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+          bsModal.show();
+        } else {
+          modalEl.classList.add('show', 'd-block');
+          document.body.classList.add('modal-open');
+        }
+      }
+    }
+
+    function closeToolkitPreview() {
+      const modalEl = document.getElementById('toolkitPreviewModal');
+      if (modalEl) {
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+          const bsModal = bootstrap.Modal.getInstance(modalEl);
+          if (bsModal) bsModal.hide();
+        } else {
+          modalEl.classList.remove('show', 'd-block');
+          document.body.classList.remove('modal-open');
+        }
+      }
+    }
+
+    function openTopicRequestModal() {
+      const modalEl = document.getElementById('topicRequestModal');
+      const form = document.getElementById('topicRequestForm');
+      const success = document.getElementById('topicSuccessState');
+      if (form) form.reset();
+      if (form) form.classList.remove('d-none');
+      if (success) success.classList.add('d-none');
+
+      if (modalEl) {
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+          const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+          bsModal.show();
+        } else {
+          modalEl.classList.add('show', 'd-block');
+          document.body.classList.add('modal-open');
+        }
+      }
+    }
+
+    function closeTopicRequestModal() {
+      const modalEl = document.getElementById('topicRequestModal');
+      if (modalEl) {
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+          const bsModal = bootstrap.Modal.getInstance(modalEl);
+          if (bsModal) bsModal.hide();
+        } else {
+          modalEl.classList.remove('show', 'd-block');
+          document.body.classList.remove('modal-open');
+        }
+      }
+    }
+
+    // Digest subscription handler
+    function handleDigestSubmit(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('digestEmail');
+      const email = emailInput ? emailInput.value : '';
+      const successState = document.getElementById('digestSuccessState');
+      const form = document.getElementById('blogDigestForm');
+      
+      if (successState && form) {
+        form.classList.add('d-none');
+        successState.classList.remove('d-none');
+        showToast('Subscribed!', `Welcome kit sent to ${email}`);
+      }
+    }
+
+    // Topic submit handler
+    function handleTopicSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('topicRequestForm');
+      const success = document.getElementById('topicSuccessState');
+      if (form && success) {
+        form.classList.add('d-none');
+        success.classList.remove('d-none');
+        showToast('Topic Received!', 'Our tutors will review your suggested topic.');
+        setTimeout(() => {
+          closeTopicRequestModal();
+        }, 2200);
+      }
+    }
+  </script>
 
 </body>
 </html>

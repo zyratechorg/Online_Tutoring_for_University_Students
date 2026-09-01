@@ -1,37 +1,46 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Dashboard - AcademiaTutor</title>
-  
+
   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/dark.css">
   <link rel="stylesheet" href="assets/css/animations.css">
-  
+
   <script src="assets/js/theme-toggle.js"></script>
 </head>
+
 <body>
 
   <!-- Dashboard Navigation -->
   <nav class="navbar navbar-expand-lg navbar-custom dashboard-navbar">
     <div class="container">
       <a class="brand-logo" href="index.html">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="me-1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          class="me-1">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+          <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+        </svg>
         Academia<span>Tutor</span>
       </a>
       <div class="d-flex align-items-center gap-3 ms-auto">
         <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+            stroke-linejoin="round"></svg>
         </button>
         <button class="rtl-toggle-btn" aria-label="Toggle LTR/RTL Orientation">RTL</button>
-        
+
         <!-- Admin Profile Dropdown -->
         <div class="dropdown">
-          <button class="btn p-0 border-0 dropdown-toggle no-arrow d-flex align-items-center gap-2" type="button" id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background: none;">
-            <div class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; border-radius: 50%;">
+          <button class="btn p-0 border-0 dropdown-toggle no-arrow d-flex align-items-center gap-2" type="button"
+            id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background: none;">
+            <div class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold"
+              style="width: 36px; height: 36px; border-radius: 50%;">
               AD
             </div>
           </button>
@@ -42,11 +51,6 @@
                 <span class="small text-muted fw-normal">admin@academiatutor.com</span>
               </div>
             </li>
-            <li><hr class="dropdown-divider my-1"></li>
-            <li><a class="dropdown-item py-2 small" href="dashboard.html">Student Portal</a></li>
-            <li><a class="dropdown-item py-2 small" href="tutor-dashboard.html">Tutor Portal</a></li>
-            <li><hr class="dropdown-divider my-1"></li>
-            <li><a class="dropdown-item py-2 small text-danger fw-semibold" href="index.html">Logout</a></li>
           </ul>
         </div>
       </div>
@@ -58,43 +62,87 @@
     <!-- Sidebar -->
     <aside class="dashboard-sidebar">
       <a href="#" class="dashboard-sidebar-link active" data-panel="overview">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>
         Overview
       </a>
       <a href="#" class="dashboard-sidebar-link" data-panel="sessions">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
         Upcoming Sessions
       </a>
       <a href="#" class="dashboard-sidebar-link" data-panel="courses">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
         My Courses
       </a>
       <a href="#" class="dashboard-sidebar-link" data-panel="materials">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
         Learning Materials
       </a>
       <a href="#" class="dashboard-sidebar-link" data-panel="progress">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
         Study Progress
       </a>
       <a href="#" class="dashboard-sidebar-link" data-panel="messages">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        Messages <span class="badge bg-danger ms-auto rounded-circle">1</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        Messages
       </a>
       <a href="#" class="dashboard-sidebar-link" data-panel="favorites">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
         Saved Tutors
       </a>
       <a href="#" class="dashboard-sidebar-link" data-panel="settings">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
         Account Settings
       </a>
+
+      <!-- End Logout Button -->
+      <div class="mt-auto pt-3 border-top">
+        <a href="index.html" class="dashboard-sidebar-link text-danger" id="sidebarLogoutBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Logout
+        </a>
+      </div>
     </aside>
 
     <!-- Main Panels container -->
     <main class="dashboard-content">
       <!-- Dynamic notification banners -->
-      <div class="alert alert-success alert-dismissible fade show" id="bookedSuccessAlert" style="display:none;" role="alert">
+      <div class="alert alert-success alert-dismissible fade show" id="bookedSuccessAlert" style="display:none;"
+        role="alert">
         <span class="booking-detail-text">Session scheduled successfully!</span>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
       </div>
@@ -102,7 +150,8 @@
       <!-- PANEL 1: Overview -->
       <section id="overview" class="dashboard-panel">
         <!-- Welcome Hero Banner -->
-        <div class="dashboard-hero p-4 rounded-3 mb-4 text-white d-flex align-items-center" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);">
+        <div class="dashboard-hero p-4 rounded-3 mb-4 text-white d-flex align-items-center"
+          style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);">
           <div>
             <h2 class="h3 mb-2 text-white">Welcome back, Alex!</h2>
             <p class="mb-0 text-white-50 small">Explore our top verified tutors and schedule your next lesson.</p>
@@ -110,7 +159,7 @@
         </div>
 
         <h2 class="h4 mb-4">Academic Overview</h2>
-        
+
         <div class="row g-4 mb-4">
           <div class="col-md-4">
             <div class="dashboard-widget p-3 d-flex align-items-center justify-content-between">
@@ -247,7 +296,7 @@
       <!-- PANEL 5: Progress -->
       <section id="progress" class="dashboard-panel" style="display:none;">
         <h2 class="h4 mb-4">Study Progress Tracker</h2>
-        
+
         <div class="row g-4">
           <!-- Weekly Hours Log -->
           <div class="col-lg-7">
@@ -256,11 +305,13 @@
                 <h4 class="h5 text-primary mb-0">Weekly Study Hours</h4>
                 <span class="badge bg-primary text-white py-1 px-2 rounded small">Total: 23.5 hrs</span>
               </div>
-              
+
               <!-- Simple Bar Chart with Gridlines -->
               <div class="position-relative mb-3 pt-3" style="height: 180px;">
                 <!-- Grid Lines -->
-                <div class="w-100 h-100 d-flex flex-column justify-content-between position-absolute top-0 left-0 pointer-events-none" style="z-index: 1; padding-bottom: 24px;">
+                <div
+                  class="w-100 h-100 d-flex flex-column justify-content-between position-absolute top-0 left-0 pointer-events-none"
+                  style="z-index: 1; padding-bottom: 24px;">
                   <div class="border-bottom w-100" style="opacity: 0.08;"></div>
                   <div class="border-bottom w-100" style="opacity: 0.08;"></div>
                   <div class="border-bottom w-100" style="opacity: 0.08;"></div>
@@ -268,40 +319,48 @@
                 </div>
 
                 <!-- Bars Container -->
-                <div class="d-flex align-items-end justify-content-between h-100 position-relative" style="z-index: 2; padding-bottom: 24px;">
+                <div class="d-flex align-items-end justify-content-between h-100 position-relative"
+                  style="z-index: 2; padding-bottom: 24px;">
                   <div class="text-center w-100">
                     <span class="small fw-semibold text-primary mb-1 d-block" style="font-size: 0.7rem;">2.0h</span>
-                    <div class="bg-primary mx-auto rounded-top" style="width: 16px; height: 40px; transition: height 1s ease;"></div>
+                    <div class="bg-primary mx-auto rounded-top"
+                      style="width: 16px; height: 40px; transition: height 1s ease;"></div>
                     <span class="small text-muted mt-1 d-block fw-bold" style="font-size: 0.75rem;">M</span>
                   </div>
                   <div class="text-center w-100">
                     <span class="small fw-semibold text-primary mb-1 d-block" style="font-size: 0.7rem;">4.5h</span>
-                    <div class="bg-primary mx-auto rounded-top" style="width: 16px; height: 90px; transition: height 1s ease;"></div>
+                    <div class="bg-primary mx-auto rounded-top"
+                      style="width: 16px; height: 90px; transition: height 1s ease;"></div>
                     <span class="small text-muted mt-1 d-block fw-bold" style="font-size: 0.75rem;">T</span>
                   </div>
                   <div class="text-center w-100">
                     <span class="small fw-semibold text-primary mb-1 d-block" style="font-size: 0.7rem;">6.0h</span>
-                    <div class="bg-primary mx-auto rounded-top" style="width: 16px; height: 120px; transition: height 1s ease;"></div>
+                    <div class="bg-primary mx-auto rounded-top"
+                      style="width: 16px; height: 120px; transition: height 1s ease;"></div>
                     <span class="small text-muted mt-1 d-block fw-bold" style="font-size: 0.75rem;">W</span>
                   </div>
                   <div class="text-center w-100">
                     <span class="small fw-semibold text-primary mb-1 d-block" style="font-size: 0.7rem;">3.0h</span>
-                    <div class="bg-primary mx-auto rounded-top" style="width: 16px; height: 60px; transition: height 1s ease;"></div>
+                    <div class="bg-primary mx-auto rounded-top"
+                      style="width: 16px; height: 60px; transition: height 1s ease;"></div>
                     <span class="small text-muted mt-1 d-block fw-bold" style="font-size: 0.75rem;">T</span>
                   </div>
                   <div class="text-center w-100">
                     <span class="small fw-semibold text-primary mb-1 d-block" style="font-size: 0.7rem;">1.5h</span>
-                    <div class="bg-primary mx-auto rounded-top" style="width: 16px; height: 30px; transition: height 1s ease;"></div>
+                    <div class="bg-primary mx-auto rounded-top"
+                      style="width: 16px; height: 30px; transition: height 1s ease;"></div>
                     <span class="small text-muted mt-1 d-block fw-bold" style="font-size: 0.75rem;">F</span>
                   </div>
                   <div class="text-center w-100">
                     <span class="small fw-semibold text-primary mb-1 d-block" style="font-size: 0.7rem;">4.0h</span>
-                    <div class="bg-primary mx-auto rounded-top" style="width: 16px; height: 80px; transition: height 1s ease;"></div>
+                    <div class="bg-primary mx-auto rounded-top"
+                      style="width: 16px; height: 80px; transition: height 1s ease;"></div>
                     <span class="small text-muted mt-1 d-block fw-bold" style="font-size: 0.75rem;">S</span>
                   </div>
                   <div class="text-center w-100">
                     <span class="small fw-semibold text-primary mb-1 d-block" style="font-size: 0.7rem;">2.5h</span>
-                    <div class="bg-primary mx-auto rounded-top" style="width: 16px; height: 50px; transition: height 1s ease;"></div>
+                    <div class="bg-primary mx-auto rounded-top"
+                      style="width: 16px; height: 50px; transition: height 1s ease;"></div>
                     <span class="small text-muted mt-1 d-block fw-bold" style="font-size: 0.75rem;">S</span>
                   </div>
                 </div>
@@ -313,7 +372,7 @@
           <div class="col-lg-5">
             <div class="dashboard-widget p-4 h-100">
               <h4 class="h5 text-primary mb-4">Subject-Wise Study Stats</h4>
-              
+
               <div class="mb-3">
                 <div class="d-flex justify-content-between small mb-1">
                   <span class="fw-medium">Mathematics (Calculus II)</span>
@@ -355,11 +414,13 @@
           <div class="chat-sidebar p-3 border-end">
             <h5 class="small fw-bold text-muted mb-3">Conversations</h5>
             <div class="list-group list-group-flush" id="chatConversationsList">
-              <a href="#" class="list-group-item list-group-item-action border-0 px-2 py-3 rounded active" data-tutor="jenkins">
+              <a href="#" class="list-group-item list-group-item-action border-0 px-2 py-3 rounded active"
+                data-tutor="jenkins">
                 <h6 class="mb-1 small fw-bold">Dr. Jenkins</h6>
                 <p class="small text-muted mb-0 text-truncate">Hi Alex, please share the vectors file...</p>
               </a>
-              <a href="#" class="list-group-item list-group-item-action border-0 px-2 py-3 rounded mt-2" data-tutor="vance">
+              <a href="#" class="list-group-item list-group-item-action border-0 px-2 py-3 rounded mt-2"
+                data-tutor="vance">
                 <h6 class="mb-1 small fw-bold">Prof. Marcus Vance</h6>
                 <p class="small text-muted mb-0 text-truncate">The algorithm notes are uploaded in the library...</p>
               </a>
@@ -370,9 +431,14 @@
               <!-- Loaded dynamically via JavaScript -->
             </div>
             <div class="p-3 border-top d-flex gap-2 align-items-center">
-              <label for="chatAttachmentInput" class="btn btn-secondary-custom p-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; cursor: pointer; flex-shrink: 0;" title="Attach File">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+              <label for="chatAttachmentInput"
+                class="btn btn-secondary-custom p-2 d-flex align-items-center justify-content-center"
+                style="width: 42px; height: 42px; cursor: pointer; flex-shrink: 0;" title="Attach File">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+                  </path>
                 </svg>
                 <input type="file" id="chatAttachmentInput" style="display: none;">
               </label>
@@ -391,19 +457,25 @@
             <div class="custom-card tutor-card p-4">
               <div class="d-flex justify-content-between align-items-start mb-3">
                 <div class="d-flex align-items-center gap-3">
-                  <img class="tutor-card-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=120" alt="Sarah Jenkins">
+                  <img class="tutor-card-img"
+                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=120"
+                    alt="Sarah Jenkins">
                   <div>
-                    <h5 class="mb-1 text-dark small fw-bold">Dr. Sarah Jenkins <span class="verified-badge">✓</span></h5>
+                    <h5 class="mb-1 text-dark small fw-bold">Dr. Sarah Jenkins <span class="verified-badge">✓</span>
+                    </h5>
                     <p class="badge-subject">Mathematics</p>
                   </div>
                 </div>
                 <button class="favorite-btn btn p-1 text-danger remove-fav-btn">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor"
+                    stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                   </svg>
                 </button>
               </div>
-              <p class="text-muted small mb-3">Stanford PhD. Specializes in advanced calculus, discrete proofs, and matrix logic.</p>
+              <p class="text-muted small mb-3">Stanford PhD. Specializes in advanced calculus, discrete proofs, and
+                matrix logic.</p>
               <div class="d-flex justify-content-between align-items-center mt-auto">
                 <span class="fw-bold text-primary">$60/hr</span>
                 <a href="tutor-details.html" class="btn btn-secondary-custom btn-sm">View Profile</a>
@@ -425,12 +497,15 @@
                 <div class="form-floating-custom">
                   <input type="password" class="form-control" placeholder="New Password">
                   <span class="password-toggle-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
                   </span>
                 </div>
               </div>
             </div>
-            
+
             <h4 class="h5 text-primary mb-3 mt-4">Notifications Preferences</h4>
             <div class="mb-3 form-check">
               <input type="checkbox" class="form-check-input" id="notifyEmail" checked>
@@ -441,7 +516,8 @@
               <label class="form-check-label small" for="notifyChat">Chat and inbox unread indicators</label>
             </div>
 
-            <button class="btn btn-primary-custom" type="button" onclick="alert('Account configurations updated!')">Save Settings</button>
+            <button class="btn btn-primary-custom" type="button" onclick="alert('Account configurations updated!')">Save
+              Settings</button>
           </form>
         </div>
       </section>
@@ -457,4 +533,5 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" defer></script>
 
 </body>
+
 </html>
