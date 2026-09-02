@@ -289,10 +289,59 @@ a:hover {
 /* Hero Section */
 .hero-section {
   padding: 5rem 0 6rem;
-  background: linear-gradient(135deg, rgba(29, 78, 216, 0.03) 0%, rgba(67, 56, 202, 0.05) 100%);
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  background-color: var(--background);
 }
+
+.hero-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Background image layer */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../img/hero-bg-index.jpg');
+  background-position: center 30%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.18;
+  z-index: -2;
+  pointer-events: none;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* Page specific background images */
+.hero-index::before {
+  background-image: url('../img/hero-bg-index.jpg');
+  background-position: center 32%;
+}
+
+.hero-home-2::before {
+  background-image: url('../img/hero-bg-home2.jpg');
+  background-position: center 35%;
+}
+
+/* Light Mode Overlay: Soft luminous gradient ensuring 100% contrast & legibility */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(248, 250, 252, 0.88) 0%,
+    rgba(241, 245, 249, 0.82) 45%,
+    rgba(238, 242, 255, 0.85) 100%
+  ), radial-gradient(circle at 85% 15%, rgba(29, 78, 216, 0.04) 0%, transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
+
 .hero-title {
   font-size: 3.5rem;
   line-height: 1.15;
@@ -304,11 +353,13 @@ a:hover {
   -webkit-text-fill-color: transparent;
 }
 .hero-search-container {
-  background-color: var(--surface);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
   box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(203, 213, 225, 0.8);
   margin-top: 2rem;
 }
 .hero-search-input {
@@ -345,6 +396,26 @@ a:hover {
 .hero-quick-tag:hover {
   background-color: var(--primary);
   color: #FFFFFF !important;
+}
+
+/* Home-2 Hero Specific Styles */
+.hero-home-2 .hero-feature-box {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(203, 213, 225, 0.8) !important;
+  transition: var(--transition);
+}
+.hero-home-2 .hero-feature-box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.hero-home-2 .custom-card {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(203, 213, 225, 0.8);
+  box-shadow: var(--shadow-lg);
 }
 
 /* Cards & Grid Styles */

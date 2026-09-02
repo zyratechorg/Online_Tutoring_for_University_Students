@@ -52,6 +52,42 @@
   background-color: rgba(96, 165, 250, 0.08);
 }
 
+/* Dark Mode Hero Section Overrides */
+[data-theme="dark"] .hero-section {
+  background-color: var(--background);
+}
+
+[data-theme="dark"] .hero-section::before {
+  opacity: 0.22;
+  filter: brightness(0.8) contrast(1.15) saturate(0.95);
+}
+
+[data-theme="dark"] .hero-section::after {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 17, 32, 0.90) 0%,
+    rgba(15, 23, 42, 0.85) 50%,
+    rgba(17, 24, 39, 0.90) 100%
+  ), radial-gradient(circle at 85% 15%, rgba(96, 165, 250, 0.10) 0%, transparent 50%);
+}
+
+[data-theme="dark"] .hero-search-container {
+  background-color: rgba(17, 24, 39, 0.88) !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .hero-home-2 .hero-feature-box {
+  background-color: rgba(17, 24, 39, 0.85) !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+}
+
+[data-theme="dark"] .hero-home-2 .custom-card {
+  background-color: rgba(30, 41, 59, 0.88) !important;
+  border-color: rgba(51, 65, 85, 0.8) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
 [data-theme="dark"] .brand-logo img {
   filter: brightness(0) invert(1);
 }
